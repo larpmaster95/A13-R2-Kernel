@@ -1,4 +1,4 @@
-name: A13 kernel baseline (not flashable)
+name: A13 R2 kernel baseline v0.4 (not flashable)
 on:
   workflow_dispatch:
 permissions:
@@ -20,13 +20,13 @@ jobs:
           mkdir -p input
           gh release download samsung-source --repo "$GITHUB_REPOSITORY" --pattern SM-A136B_14_Opensource.zip --dir input
           echo '131d4172f6bbefff682003d40567afa964e58ddf1667fec40373d365eacbbea6  input/SM-A136B_14_Opensource.zip' | sha256sum -c -
-      - name: Build original Samsung kernel
+      - name: Build production-config kernel (diagnostic only)
         run: bash scripts/build-baseline.sh input/SM-A136B_14_Opensource.zip
       - name: Upload baseline diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: A13-baseline-diagnostics
+          name: A13-baseline-v04-diagnostics
           path: results/
           if-no-files-found: warn
           retention-days: 7

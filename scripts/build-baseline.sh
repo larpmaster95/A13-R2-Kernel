@@ -57,16 +57,33 @@ printf '.text\n.inst 0xd503201f\n' | "$cc" "${probe_flags[@]}" -x assembler -c -
 grep -q AArch64 "$results/asm-probe-elf.txt"
 export ARCH=arm64 ANDROID_MAJOR_VERSION=r
 args=( -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- GCC_TOOLCHAIN_DIR="$shim/" GCC_TOOLCHAIN=/usr KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
-make "${args[@]}" a13x_defconfig
+# Inspect source availability before Kconfig reconciliation. No certificate substitution.
+{
+  echo '=== FIVE / PROCA Kconfig declarations ==='
+  grep -R -n -E '^[[:space:]]*(menu)?config (FIVE|PROCA)([[:space:]_]|$)' "$work/kernel/security" --include='Kconfig*' || true
+  echo '=== Named certificate files present in source ==='
+  find "$work/kernel" -type f \( -name 'x509_five_user.der' -o -name 'x509_proca_eng.der' -o -name 'x509_proca_user.der' \) -print
+  echo '=== Source version variables ==='
+  grep -nE '^(VERSION|PATCHLEVEL|SUBLEVEL|EXTRAVERSION)[[:space:]]*=' "$work/kernel/Makefile" || true
+} > "$results/source-integrity-audit.txt"
+# Use the actual running stock config, not the source defconfig.
+cp "$root/reference/stock.config" "$work/out/.config"
+cp "$work/out/.config" "$results/requested-config.txt"
+make "${args[@]}" olddefconfig
 cp "$work/out/.config" "$results/generated-config.txt"
+python3 "$root/scripts/audit.py" config --stock "$root/reference/stock.config" --actual "$work/out/.config" --previous "$root/reference/v03.config" --output "$results/config-diff.json" --strict
 grep -qx CONFIG_CC_STACKPROTECTOR_STRONG=y "$work/out/.config"
 make "${args[@]}" V=1 -j2 prepare
 make "${args[@]}" -j"$(nproc)"
+cp "$work/out/.config" "$results/final-config.txt"
+python3 "$root/scripts/audit.py" config --stock "$root/reference/stock.config" --actual "$work/out/.config" --previous "$root/reference/v03.config" --output "$results/final-config-diff.json" --strict
 # Preserve build metadata for comparison; no boot.img or flashable output.
 make -s "${args[@]}" kernelrelease | tee "$results/kernelrelease.txt"
 for f in Module.symvers System.map; do
   if [[ -f "$work/out/$f" ]]; then cp "$work/out/$f" "$results/"; fi
 done
+test -s "$results/Module.symvers"
+python3 "$root/scripts/audit.py" abi --reference "$root/reference/abi.json" --symvers "$results/Module.symvers" --release "$results/kernelrelease.txt" --output "$results"
 find "$work/out/arch/arm64/boot" -maxdepth 1 -type f \( -name Image -o -name Image.gz \) -exec sha256sum {} + > "$results/image-hashes.txt"
 test -s "$results/image-hashes.txt"
 find "$work/out" -name '*.ko' -printf '%P\n' | sort > "$results/modules.txt"

@@ -17,7 +17,14 @@ cp "$work/kernel/arch/arm64/configs/a13x_defconfig" "$results/source-defconfig.t
 # Toolchain versions from the Samsung archive's build script. Official AOSP branches.
 curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$work/clang.tar.gz"
 tar -xzf "$work/clang.tar.gz" -C "$work/clang"
-git clone --depth 1 --single-branch --branch android11-release https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 "$work/gcc"
+# Use a verified historical tree containing the androidkernel tool aliases.
+gcc_revision=6ca6746f5fafd7d1b162451dce2ae40741529e9e
+git init "$work/gcc"
+git -C "$work/gcc" remote add origin https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9
+git -C "$work/gcc" fetch --depth 1 origin "$gcc_revision"
+git -C "$work/gcc" checkout --detach FETCH_HEAD
+test "$(git -C "$work/gcc" rev-parse HEAD)" = "$gcc_revision"
+ls -l "$work/gcc/bin" > "$results/gcc-bin-list.txt"
 git -C "$work/gcc" rev-parse HEAD > "$results/gcc-revision.txt"
 sha256sum "$work/clang.tar.gz" > "$results/clang-archive-sha256.txt"
 rm "$work/clang.tar.gz"
@@ -25,11 +32,22 @@ cc="$work/clang/bin/clang"
 "$cc" --version | tee "$results/clang-version.txt"
 prefix="$work/gcc/bin/aarch64-linux-androidkernel-"
 if [[ ! -x "${prefix}gcc" ]]; then
-  echo 'Original Samsung GCC prefix missing. Not substituting a different toolchain.'
+  echo 'Pinned AOSP GCC prefix missing or symlink target unavailable.'
   ls -l "$work/gcc/bin" > "$results/gcc-bin-list.txt"
   exit 1
 fi
+for tool in gcc as ld ar nm objcopy objdump; do
+  if [[ ! -x "${prefix}${tool}" ]]; then
+    echo "Missing required tool: ${prefix}${tool}"
+    exit 1
+  fi
+done
 "${prefix}gcc" --version | tee "$results/gcc-version.txt"
+"${prefix}ld" --version > "$results/ld-version.txt"
+"${prefix}gcc" -dumpmachine | tee "$results/gcc-target.txt"
+# Exercise the actual compiler and assembler before starting the kernel build.
+printf 'int a13_baseline_probe(void) { return 0; }\n' | "${prefix}gcc" -x c -c -o "$work/gcc-probe.o" -
+"${prefix}objdump" -f "$work/gcc-probe.o" | tee "$results/gcc-probe.txt"
 export ARCH=arm64 ANDROID_MAJOR_VERSION=r
 export PATH="$work/clang/bin:$work/gcc/bin:$PATH"
 args=( -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )

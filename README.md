@@ -1,25 +1,41 @@
-# A13 R2 kernel baseline v0.4 — diagnostic only
+# A13 R2 kernel baseline v0.5 — diagnostic only
 
-For SM-A136B, the retained A136BXXSDDYK2 Android 14 vendor/kernel beneath the Android 12 One UI 4.1 hybrid, on the path to One UI 7 Alpha 3. Not a firmware or installation package.
+v0.4 completed with 4,967/4,967 stock configuration entries matching,
+1,011/1,011 kernel CRC references matching and 74/74 original external
+module references matching. No runtime or boot test has occurred.
 
-## Update your existing GitHub repository
-1. Extract this bundle and replace/add its files in the existing v0.3 repository, including `.github/workflows/kernel-baseline.yml`, `scripts/`, and `reference/`. Keep your existing `samsung-source` release and its original `SM-A136B_14_Opensource.zip` asset unchanged. The existing SHA-256 check is retained.
-2. Commit and push. In Actions select **A13 R2 kernel baseline v0.4 (not flashable)** and Run workflow on the branch containing the new files.
-3. Download **A13-baseline-v04-diagnostics** even if the job fails. Send the artifact. No further firmware download, root access or ADB extraction is required.
+## Run
+Replace files in the existing builder repository (including hidden .github).
+Keep the samsung-source release asset unchanged.
+Run **A13 R2 kernel baseline v0.5 (not flashable)** in GitHub Actions.
+Download **A13-baseline-v05-diagnostics** even if the workflow fails.
 
-## Experiment design
-- Keep the v0.3 proven compiler/assembler setup and Android major version setting (`r`) unchanged to isolate configuration changes. Whether the source requires another Android major version or proprietary build inputs is not established.
-- Start from the actual running device configuration in `reference/stock.config`; run `olddefconfig`. Compare with stock and with v0.3, and stop on any remaining difference rather than forcing Kconfig values. Repeat the check after the build.
-- Inspect FIVE/PROCA Kconfig declarations and the presence of named certificate files. A missing certificate or source file may block compilation; do not substitute certificates or disable security components to obtain a green build. No private keys are included.
-- Compare generated `Module.symvers` with stock module import CRCs. The reference contains only metadata, CRCs, module hashes, and the relevant v0.3 exports, not stock .ko binaries or firmware. All 74 external references were checked against absolute `__crc_*` symbols and corresponding exported symbols in the original modules. No unresolved versioned references in v0.3; 404 kernel CRC mismatches (241 unique symbols), 607 kernel CRC matches, 74 external CRC matches.
-- Record the generated release rather than fabricating the Samsung production suffix. The expected stock release is `4.14.186-28583815`; v0.3 generated `4.14.186`. A release match alone would not establish compatibility.
-- No BPF, source, security policy, signature, or CRC modifications. No boot image or flashable package generated. Kernel images are hashed, not uploaded.
+## Controlled change
+Supply Kbuild LOCALVERSION=-28583815 consistently, to reproduce the expected
+kernel release while keeping the original stock config and v0.4 toolchain.
+This suffix is not a claim of production identity, Samsung signing or trust.
+No CRC changes, module loading overrides, security changes, source patches,
+or flashable images are included. Keep the current running kernel.
 
-## Key results
-- `source-integrity-audit.txt`: available Kconfig declarations and certificate filenames (presence only, not validation).
-- `requested-config.txt`, `generated-config.txt`, `config-diff.json`: configuration reconciliation before compile.
-- `final-config.txt`, `final-config-diff.json`: configuration after compile, if reached.
-- `abi-summary.json`, `abi-symbols.csv`: per-driver and total CRC results, including v0.3 comparison and kernel release check, if compilation succeeds.
-- `build.log`: failure or completion details. `Module.symvers`, `System.map`, `kernelrelease.txt`, and image hashes on successful build.
+The regression gate requires exact equality of v0.4 and v0.5 exported CRCs
+and providers, matching release, and 1085 verified stock references. The
+previous config checks remain strict. Failure produces reports rather than
+silently fixing mismatches. A passing gate is only static evidence.
 
-Local checks: shell syntax, workflow YAML parsing, config audit (19 differences on v0.3; zero on identical config), ABI audit against actual v0.3 data. Hosted compilation has not been performed. Passing these diagnostics does not establish runtime ABI, Android 15, boot, signing, or security compatibility. Do not flash.
+## Android 15 preparation
+The BPF source inventory identifies ring buffer map/helper tokens, verifier
+reference-tracking tokens, helper dispatch and map mmap tokens. Counts and
+source locations are evidence for follow-up, not proof of runtime support.
+Selected public Samsung source files are copied into diagnostics for review.
+No ring buffer implementation is backported in this build. The actual donor
+networking APEX and its BPF objects must be analyzed to determine requirements.
+
+## Results
+- v04-regression.json: export CRC/provider and release comparison
+- bpf-source-inventory.json: source locations
+- bpf-source/: selected source files
+- all previous config, ABI, and build diagnostics
+
+Local checks: bash syntax, regression comparison using actual v0.4 exports
+with simulated aligned release metadata, and synthetic source inventory.
+Hosted compilation is untested. Do not flash.

@@ -56,7 +56,9 @@ printf '.text\n.inst 0xd503201f\n' | "$cc" "${probe_flags[@]}" -x assembler -c -
 "${prefix}readelf" -h "$work/asm-probe.o" | tee "$results/asm-probe-elf.txt"
 grep -q AArch64 "$results/asm-probe-elf.txt"
 export ARCH=arm64 ANDROID_MAJOR_VERSION=r
-args=( -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- GCC_TOOLCHAIN_DIR="$shim/" GCC_TOOLCHAIN=/usr KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
+args=( LOCALVERSION=-28583815 -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- GCC_TOOLCHAIN_DIR="$shim/" GCC_TOOLCHAIN=/usr KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
+# Inventory BPF implementation without altering source.
+python3 "$root/scripts/next-audit.py" source --kernel "$work/kernel" --output "$results"
 # Inspect source availability before Kconfig reconciliation. No certificate substitution.
 {
   echo '=== FIVE / PROCA Kconfig declarations ==='
@@ -84,7 +86,8 @@ for f in Module.symvers System.map; do
 done
 test -s "$results/Module.symvers"
 python3 "$root/scripts/audit.py" abi --reference "$root/reference/abi.json" --symvers "$results/Module.symvers" --release "$results/kernelrelease.txt" --output "$results"
+python3 "$root/scripts/next-audit.py" compare --before "$root/reference/v04.Module.symvers" --after "$results/Module.symvers" --abi "$results/abi-summary.json" --output "$results"
 find "$work/out/arch/arm64/boot" -maxdepth 1 -type f \( -name Image -o -name Image.gz \) -exec sha256sum {} + > "$results/image-hashes.txt"
 test -s "$results/image-hashes.txt"
 find "$work/out" -name '*.ko' -printf '%P\n' | sort > "$results/modules.txt"
-printf 'Baseline build completed. No installation package created.\n' > "$results/COMPLETE.txt"
+printf 'Release-alignment diagnostic build completed. No installation package created.\n' > "$results/COMPLETE.txt"

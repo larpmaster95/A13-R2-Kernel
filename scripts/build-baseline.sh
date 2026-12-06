@@ -17,42 +17,50 @@ cp "$work/kernel/arch/arm64/configs/a13x_defconfig" "$results/source-defconfig.t
 # Toolchain versions from the Samsung archive's build script. Official AOSP branches.
 curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$work/clang.tar.gz"
 tar -xzf "$work/clang.tar.gz" -C "$work/clang"
-# Use a verified historical tree containing the androidkernel tool aliases.
-gcc_revision=6ca6746f5fafd7d1b162451dce2ae40741529e9e
-git init "$work/gcc"
-git -C "$work/gcc" remote add origin https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9
-git -C "$work/gcc" fetch --depth 1 origin "$gcc_revision"
-git -C "$work/gcc" checkout --detach FETCH_HEAD
-test "$(git -C "$work/gcc" rev-parse HEAD)" = "$gcc_revision"
-ls -l "$work/gcc/bin" > "$results/gcc-bin-list.txt"
-git -C "$work/gcc" rev-parse HEAD > "$results/gcc-revision.txt"
+# Use Ubuntu's matched ARM64 cross GCC/binutils for ancillary tools.
+# Clang is still Samsung's specified compiler; no source/config changes.
+# A private tool directory prevents Clang's external assembler search from
+# falling back to the x86 host assembler.
 sha256sum "$work/clang.tar.gz" > "$results/clang-archive-sha256.txt"
 rm "$work/clang.tar.gz"
 cc="$work/clang/bin/clang"
 "$cc" --version | tee "$results/clang-version.txt"
-prefix="$work/gcc/bin/aarch64-linux-androidkernel-"
-if [[ ! -x "${prefix}gcc" ]]; then
-  echo 'Pinned AOSP GCC prefix missing or symlink target unavailable.'
-  ls -l "$work/gcc/bin" > "$results/gcc-bin-list.txt"
-  exit 1
-fi
-for tool in gcc as ld ar nm objcopy objdump; do
-  if [[ ! -x "${prefix}${tool}" ]]; then
-    echo "Missing required tool: ${prefix}${tool}"
-    exit 1
-  fi
+shim="$work/cross-bin"
+mkdir -p "$shim"
+for tool in gcc as ld ar nm strip objcopy objdump readelf elfedit ranlib size strings; do
+  real="$(command -v "aarch64-linux-gnu-$tool")"
+  test -x "$real"
+  ln -sfn "$real" "$shim/aarch64-linux-gnu-$tool"
+  ln -sfn "$real" "$shim/aarch64-unknown-linux-gnu-$tool"
+  ln -sfn "$real" "$shim/$tool"
 done
-"${prefix}gcc" --version | tee "$results/gcc-version.txt"
+prefix="$shim/aarch64-linux-gnu-"
+# Do not prepend the unqualified shim tools to PATH: host compilation must
+# keep using the native x86 assembler/linker.
+export PATH="$work/clang/bin:$PATH"
+"${prefix}gcc" --version > "$results/gcc-version.txt"
+"${prefix}as" --version | tee "$results/as-version.txt"
 "${prefix}ld" --version > "$results/ld-version.txt"
-"${prefix}gcc" -dumpmachine | tee "$results/gcc-target.txt"
-# Exercise the actual compiler and assembler before starting the kernel build.
-printf 'int a13_baseline_probe(void) { return 0; }\n' | "${prefix}gcc" -x c -c -o "$work/gcc-probe.o" -
-"${prefix}objdump" -f "$work/gcc-probe.o" | tee "$results/gcc-probe.txt"
+ls -l "$shim" > "$results/cross-bin-list.txt"
+# Match Samsung's Kbuild Clang flags, including external assembler.
+probe_flags=( --target=aarch64-linux-gnu --prefix="$shim/" --gcc-toolchain=/usr -no-integrated-as -Werror=unknown-warning-option -ffreestanding -fno-pic -fstack-protector-strong )
+cat > "$work/stack-probe.c" <<'EOF'
+int probe(int n) { volatile char buf[32]; buf[0] = n; return buf[0]; }
+EOF
+"$cc" "${probe_flags[@]}" -v -c "$work/stack-probe.c" -o "$work/stack-probe.o" 2>&1 | tee "$results/clang-stack-probe.txt"
+"${prefix}readelf" -h "$work/stack-probe.o" | tee "$results/clang-probe-elf.txt"
+grep -q AArch64 "$results/clang-probe-elf.txt"
+"${prefix}nm" "$work/stack-probe.o" | tee "$results/clang-probe-symbols.txt"
+grep -q '__stack_chk_fail' "$results/clang-probe-symbols.txt"
+printf '.text\n.inst 0xd503201f\n' | "$cc" "${probe_flags[@]}" -x assembler -c -o "$work/asm-probe.o" -
+"${prefix}readelf" -h "$work/asm-probe.o" | tee "$results/asm-probe-elf.txt"
+grep -q AArch64 "$results/asm-probe-elf.txt"
 export ARCH=arm64 ANDROID_MAJOR_VERSION=r
-export PATH="$work/clang/bin:$work/gcc/bin:$PATH"
-args=( -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
+args=( -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- GCC_TOOLCHAIN_DIR="$shim/" GCC_TOOLCHAIN=/usr KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
 make "${args[@]}" a13x_defconfig
 cp "$work/out/.config" "$results/generated-config.txt"
+grep -qx CONFIG_CC_STACKPROTECTOR_STRONG=y "$work/out/.config"
+make "${args[@]}" V=1 -j2 prepare
 make "${args[@]}" -j"$(nproc)"
 # Preserve build metadata for comparison; no boot.img or flashable output.
 make -s "${args[@]}" kernelrelease | tee "$results/kernelrelease.txt"

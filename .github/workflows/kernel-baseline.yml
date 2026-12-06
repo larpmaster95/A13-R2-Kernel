@@ -12,7 +12,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
       - name: Obtain exact source archive
         env:
           GH_TOKEN: ${{ github.token }}

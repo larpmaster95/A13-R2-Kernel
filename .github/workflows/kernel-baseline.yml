@@ -1,0 +1,32 @@
+name: A13 kernel baseline (not flashable)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev
+      - name: Obtain exact source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input
+          gh release download samsung-source --repo "$GITHUB_REPOSITORY" --pattern SM-A136B_14_Opensource.zip --dir input
+          echo '131d4172f6bbefff682003d40567afa964e58ddf1667fec40373d365eacbbea6  input/SM-A136B_14_Opensource.zip' | sha256sum -c -
+      - name: Build original Samsung kernel
+        run: bash scripts/build-baseline.sh input/SM-A136B_14_Opensource.zip
+      - name: Upload baseline diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: A13-baseline-diagnostics
+          path: results/
+          if-no-files-found: warn
+          retention-days: 7

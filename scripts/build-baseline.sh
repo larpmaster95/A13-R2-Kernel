@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baseline only. No patches, boot images, firmware installation, or policy changes.
+# Diagnostic EROFS config only. No boot image or firmware installation.
 set -euo pipefail
 root="$(pwd)"
 archive="$(realpath "${1:?Supply Samsung source zip}")"
@@ -70,15 +70,26 @@ python3 "$root/scripts/next-audit.py" source --kernel "$work/kernel" --output "$
 } > "$results/source-integrity-audit.txt"
 # Use the actual running stock config, not the source defconfig.
 cp "$root/reference/stock.config" "$work/out/.config"
+test -f "$work/kernel/fs/erofs/Kconfig"
+cp "$work/kernel/fs/erofs/Kconfig" "$results/erofs-Kconfig.txt"
+cp "$work/kernel/fs/erofs/Makefile" "$results/erofs-Makefile.txt"
+# Enable built-in EROFS and its compression/xattr features if present.
+config_tool="$work/kernel/scripts/config"
+bash "$config_tool" --file "$work/out/.config" --enable EROFS_FS
+for symbol in EROFS_FS_ZIP EROFS_FS_XATTR; do
+  if grep -Eq "^[[:space:]]*config $symbol([[:space:]]|$)" "$results/erofs-Kconfig.txt"; then
+    bash "$config_tool" --file "$work/out/.config" --enable "$symbol"
+  fi
+done
 cp "$work/out/.config" "$results/requested-config.txt"
 make "${args[@]}" olddefconfig
 cp "$work/out/.config" "$results/generated-config.txt"
-python3 "$root/scripts/audit.py" config --stock "$root/reference/stock.config" --actual "$work/out/.config" --previous "$root/reference/v03.config" --output "$results/config-diff.json" --strict
+python3 "$root/scripts/erofs-audit.py" config --root "$root" --results "$results" --actual "$work/out/.config" --label generated
 grep -qx CONFIG_CC_STACKPROTECTOR_STRONG=y "$work/out/.config"
 make "${args[@]}" V=1 -j2 prepare
 make "${args[@]}" -j"$(nproc)"
 cp "$work/out/.config" "$results/final-config.txt"
-python3 "$root/scripts/audit.py" config --stock "$root/reference/stock.config" --actual "$work/out/.config" --previous "$root/reference/v03.config" --output "$results/final-config-diff.json" --strict
+python3 "$root/scripts/erofs-audit.py" config --root "$root" --results "$results" --actual "$work/out/.config" --label final
 # Preserve build metadata for comparison; no boot.img or flashable output.
 make -s "${args[@]}" kernelrelease | tee "$results/kernelrelease.txt"
 for f in Module.symvers System.map; do
@@ -86,8 +97,8 @@ for f in Module.symvers System.map; do
 done
 test -s "$results/Module.symvers"
 python3 "$root/scripts/audit.py" abi --reference "$root/reference/abi.json" --symvers "$results/Module.symvers" --release "$results/kernelrelease.txt" --output "$results"
-python3 "$root/scripts/next-audit.py" compare --before "$root/reference/v04.Module.symvers" --after "$results/Module.symvers" --abi "$results/abi-summary.json" --output "$results"
+python3 "$root/scripts/erofs-audit.py" abi --root "$root" --results "$results"
 find "$work/out/arch/arm64/boot" -maxdepth 1 -type f \( -name Image -o -name Image.gz \) -exec sha256sum {} + > "$results/image-hashes.txt"
 test -s "$results/image-hashes.txt"
 find "$work/out" -name '*.ko' -printf '%P\n' | sort > "$results/modules.txt"
-printf 'Release-alignment diagnostic build completed. No installation package created.\n' > "$results/COMPLETE.txt"
+printf 'EROFS diagnostic build completed. No installation package created.\n' > "$results/COMPLETE.txt"

@@ -85,6 +85,31 @@
     "tools/include/uapi/linux/bpf.h": {
       "sha256": "0e00b2042635b47d35b7a61099385e0da20a868236f0e0027337715cd220de53",
       "note": "Existing helper IDs preserved; upstream-only cgroup flag/comment additions; no verifier changes."
+    },
+    "kernel/bpf/arraymap.c": {
+      "sha256": "0a296ea7dfe9ce57c6ae7264ff71bda03767c8a3c33928ee40a3ddaed08a38b8",
+      "kind": "reviewed_map_flags",
+      "note": "Samsung changes relative to verified upstream base consist only of creation mask read/write flag additions; incoming contains both flags (directly or through BPF_F_ACCESS_MASK). Candidate only; no compile or runtime validation."
+    },
+    "kernel/bpf/devmap.c": {
+      "sha256": "7ff1c14df4816fc639eb69bdbdae58a6da532f47ab656085341330e26160f8fe",
+      "kind": "reviewed_map_flags",
+      "note": "Samsung changes relative to verified upstream base consist only of creation mask read/write flag additions; incoming contains both flags (directly or through BPF_F_ACCESS_MASK). Candidate only; no compile or runtime validation."
+    },
+    "kernel/bpf/hashtab.c": {
+      "sha256": "7103b17dd273f275301ea967f125a6556f17a58d4c9ed0cdb17ba9031b7e1e69",
+      "kind": "reviewed_map_flags",
+      "note": "Samsung changes relative to verified upstream base consist only of creation mask read/write flag additions; incoming contains both flags (directly or through BPF_F_ACCESS_MASK). Candidate only; no compile or runtime validation."
+    },
+    "kernel/bpf/lpm_trie.c": {
+      "sha256": "2d0b854140c172016b91a1d43dbdf03693f8b78976a2a24d61c6181fce717c1b",
+      "kind": "reviewed_map_flags",
+      "note": "Samsung changes relative to verified upstream base consist only of creation mask read/write flag additions; incoming contains both flags (directly or through BPF_F_ACCESS_MASK). Candidate only; no compile or runtime validation."
+    },
+    "kernel/bpf/stackmap.c": {
+      "sha256": "30f979b2c2e164cdbdc51c76e2026a057d351a576213f0de1c9c8c35d824ac67",
+      "kind": "reviewed_map_flags",
+      "note": "Samsung changes relative to verified upstream base consist only of creation mask read/write flag additions; incoming contains both flags (directly or through BPF_F_ACCESS_MASK). Candidate only; no compile or runtime validation."
     }
   }
 }

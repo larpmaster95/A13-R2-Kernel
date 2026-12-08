@@ -39,7 +39,7 @@ def replay(k,output,bundle,patch,paths):
             if sha(data)!=meta['resolutions'][path]['sha256']:raise RuntimeError('Resolution hash mismatch: '+path)
             f.write_bytes(data);r=git(k,'add','-f','--',path)
             if r.returncode:raise RuntimeError('Could not stage resolution: '+path)
-            rec['status']='reviewed_header'
+            rec['status']=meta['resolutions'][path].get('kind','reviewed_header')
         elif new=='0'*40:
             # This snapshot deletes socket-map and tracing infrastructure. Do not
             # approve deletions until all dependent subsystems have been reviewed.

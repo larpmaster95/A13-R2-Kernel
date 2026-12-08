@@ -100,8 +100,7 @@
     "path": "kernel/bpf/arraymap.c",
     "base_oid": "a8f55ea4146b27e82512b983621480a5d43bcbe7",
     "incoming_oid": "00546c9f4064b94f6ea7bad9bb9d4c7e4b1a72a6",
-    "detail": "Applied patch to 'kernel/bpf/arraymap.c' with conflicts.\nU kernel/bpf/arraymap.c\n",
-    "status": "blocked_merge"
+    "status": "reviewed_map_flags"
   },
   {
     "path": "kernel/bpf/bpf_inode_storage.c",
@@ -191,8 +190,7 @@
     "path": "kernel/bpf/devmap.c",
     "base_oid": "1060eee6c8d5fdc975b1fa4965b20783e800e0fb",
     "incoming_oid": "e805811ac2c98d89428289af052541002e8f97ea",
-    "detail": "Applied patch to 'kernel/bpf/devmap.c' with conflicts.\nU kernel/bpf/devmap.c\n",
-    "status": "blocked_merge"
+    "status": "reviewed_map_flags"
   },
   {
     "path": "kernel/bpf/disasm.c",
@@ -219,8 +217,7 @@
     "path": "kernel/bpf/hashtab.c",
     "base_oid": "505e69854eb880632d1956047e1afce814769ce5",
     "incoming_oid": "fdcbb7f6b1d58f89a0ebe3958b1fbc4f79dd680f",
-    "detail": "Applied patch to 'kernel/bpf/hashtab.c' with conflicts.\nU kernel/bpf/hashtab.c\n",
-    "status": "blocked_merge"
+    "status": "reviewed_map_flags"
   },
   {
     "path": "kernel/bpf/helpers.c",
@@ -247,8 +244,7 @@
     "path": "kernel/bpf/lpm_trie.c",
     "base_oid": "c28c584b734e4a6b0330d943a05b37f7492a60e4",
     "incoming_oid": "d833d74c1c673683595b84a78d4169139901a606",
-    "detail": "Applied patch to 'kernel/bpf/lpm_trie.c' with conflicts.\nU kernel/bpf/lpm_trie.c\n",
-    "status": "blocked_merge"
+    "status": "reviewed_map_flags"
   },
   {
     "path": "kernel/bpf/map_in_map.c",
@@ -429,8 +425,7 @@
     "path": "kernel/bpf/stackmap.c",
     "base_oid": "135be433e9a0fb9a3c18e96db336cf1817be1c1c",
     "incoming_oid": "5be1f521317a681b32bb01581a2134d236b47f5f",
-    "detail": "Applied patch to 'kernel/bpf/stackmap.c' with conflicts.\nU kernel/bpf/stackmap.c\n",
-    "status": "blocked_merge"
+    "status": "reviewed_map_flags"
   },
   {
     "path": "kernel/bpf/syscall.c",

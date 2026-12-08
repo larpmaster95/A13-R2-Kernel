@@ -12,6 +12,7 @@ printf '%s  %s\n' 131d4172f6bbefff682003d40567afa964e58ddf1667fec40373d365eacbbe
 test ! -e "$work/kernel" || { echo "Use a clean work directory"; exit 2; }
 mkdir -p "$work/kernel" "$work/clang" "$work/out"
 unzip -p "$archive" Kernel.tar.gz | tar -xzf - -C "$work/kernel"
+chmod -R u+rwX "$work/kernel"
 test -f "$work/kernel/arch/arm64/configs/a13x_defconfig"
 head -n 6 "$work/kernel/Makefile" | tee "$results/source-version.txt"
 cp "$work/kernel/arch/arm64/configs/a13x_defconfig" "$results/source-defconfig.txt"

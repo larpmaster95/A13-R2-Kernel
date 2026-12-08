@@ -1,5 +1,6 @@
-import importlib.util, json, pathlib, subprocess, tempfile, unittest
+import sys, importlib.util, json, pathlib, subprocess, tempfile, unittest
 R=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(R/'scripts'))
 def module(file):
     spec=importlib.util.spec_from_file_location(file,R/'scripts'/file)
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

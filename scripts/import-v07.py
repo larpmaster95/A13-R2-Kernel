@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply real backport source changes as a three-way merge, never replace files blindly."""
 import argparse, hashlib, json, pathlib, re, subprocess, sys
+from conflict_bundle import capture
 
 # A deliberately bounded candidate. Changes outside this scope may still be
 # necessary; compilation failures are not worked around automatically.
@@ -74,7 +75,20 @@ def main():
         existing=[x for x in paths if (k/x).is_file()]
         if existing: run(k,'add','-f','--',*existing)
         run(k,'commit','-q','--allow-empty','-m','Samsung source before backport')
-        run(k,'apply','--3way','--index','--whitespace=nowarn',str(o/'v07-proposed.patch'))
+        # Local reviewed patches must apply directly to the exact Samsung base.
+        # Never fall back to another implicit merge for reviewed resolutions.
+        apply_args=['apply','--index','--whitespace=nowarn']
+        if not a.patch: apply_args.append('--3way')
+        try:
+            run(k,*apply_args,str(o/'v07-proposed.patch'))
+        except subprocess.CalledProcessError:
+            try:
+                manifest=capture(k,o/'v07-conflicts',paths,patch,report)
+                report['conflicts']=manifest['conflicts'];report['conflict_bundle']='v07-conflicts/manifest.json'
+            except Exception as bundle_error:
+                report['conflict_capture_error']=str(bundle_error)
+            raise
+        if run(k,'ls-files','-u',capture=True): raise RuntimeError('Unmerged index remains')
         (o/'v07-applied.patch').write_bytes(run(k,'diff','--cached','--binary','--full-index',capture=True))
         report['after']=inspect(k,donor)
         if not report['after']['static_gate_passed']: raise RuntimeError('Incomplete BPF implementation; inspect gate results')

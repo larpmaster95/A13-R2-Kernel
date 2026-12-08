@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply only the reviewed, exact-source ring buffer subset. No merge fallback."""
-import argparse, hashlib, json, subprocess
+import argparse, hashlib, json, os, subprocess
 from pathlib import Path
 p=argparse.ArgumentParser(); p.add_argument('--kernel',type=Path,required=True); p.add_argument('--results',type=Path,required=True); a=p.parse_args()
 root=Path(__file__).resolve().parents[1]; kernel=a.kernel.resolve(); result=a.results.resolve(); result.mkdir(parents=True,exist_ok=True)
@@ -10,8 +10,16 @@ def check(key):
     mismatches=[name for name,hashes in manifest.items() if digest(kernel/name)!=hashes[key]]
     if mismatches: raise SystemExit(f'STOP: {key} source hash mismatch: {mismatches}')
 check('before')
-subprocess.run(['git','apply','--check','--whitespace=error',str(patch)],cwd=kernel,check=True)
-subprocess.run(['git','apply','--whitespace=error',str(patch)],cwd=kernel,check=True)
+# The kernel is an extracted source tree inside the Actions checkout.
+# Prevent Git from discovering the enclosing checkout and skipping all paths.
+env = os.environ.copy()
+for key in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE',
+            'GIT_PREFIX', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES'):
+    env.pop(key, None)
+env['GIT_CEILING_DIRECTORIES'] = str(kernel.parent)
+print(f'Applying patch relative to {kernel} (parent repository discovery disabled)', flush=True)
+subprocess.run(['git','apply','--verbose','--check','--whitespace=error',str(patch)],cwd=kernel,env=env,check=True)
+subprocess.run(['git','apply','--verbose','--whitespace=error',str(patch)],cwd=kernel,env=env,check=True)
 check('after')
 (result/'v07-applied.patch').write_bytes(patch.read_bytes())
 (result/'v07-import.json').write_text(json.dumps({'status':'targeted_output_only_source_applied','files':len(manifest),'map_type':27,'implemented_helper_ids':[130],'not_implemented_helper_ids':[131,132,133,134],'boot_ready':False,'note':'No reserve/submit verifier support or Android 15 loader integration. Compile-only candidate.'},indent=2)+'\n')

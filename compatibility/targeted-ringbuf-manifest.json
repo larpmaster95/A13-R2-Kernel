@@ -1,11 +1,11 @@
 {
   "include/uapi/linux/bpf.h": {
     "before": "3a95742c20f4840031d054acfca0000fbbe75164fd077f17b05680e6e3db9602",
-    "after": "936031ba7ea3732d67414f8a763f50c05cdf9db49370ea6b4aee26f8c608bf2c"
+    "after": "c11eaae4e6f350bd8dff0f9f0f8634c777d4e74af048535687ffdcaa54f51a27"
   },
   "tools/include/uapi/linux/bpf.h": {
     "before": "c08dccdee68260e6ead987f73ad08ac3778520414e894527442e3c99bf48d095",
-    "after": "ce0ad0e6c78dad96835c906414aadb1e75e8c62d8ebeb463bdcb11fafb0c143f"
+    "after": "16d258fdefabb9e780ac78874348950651793e4a035f6ddf0ea05e4fa53649f2"
   },
   "kernel/bpf/Makefile": {
     "before": "2a8e982c57ca3b9ac202c62f3cd168b9f52cb0c7e180f2d53880908e4c951d63",
@@ -29,7 +29,7 @@
   },
   "kernel/bpf/verifier.c": {
     "before": "f0ea9744958ab3b268e971728d587622c2f52038ea2f5f4fc3d6938b22a493e2",
-    "after": "fd652f966a6f857ccfa243f1275ad2086b806586483291d6a37c75480f375fa6"
+    "after": "91505bb7c5325f0f302550cc95e5266e0476f7d13b399b7465ef1c555da38cc5"
   },
   "kernel/trace/bpf_trace.c": {
     "before": "a70de74c71d2c122b9078a9c8a2874610bf5935a2efe8b124d6f43b9062d6d05",

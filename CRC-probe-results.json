@@ -1,0 +1,33 @@
+{
+  "scope": "Reduced exported type graph using actual Samsung UAPI headers and compiled Samsung genksyms. Not actual full kernel export CRCs.",
+  "results": {
+    "include/uapi/linux/bpf.h": {
+      "stock": [
+        "__crc_a13_map_export = 0xadfb084f;",
+        "__crc_a13_ops_export = 0x5df7c676;"
+      ],
+      "failed": [
+        "__crc_a13_map_export = 0x4b754a72;",
+        "__crc_a13_ops_export = 0xbf34a17c;"
+      ],
+      "repaired": [
+        "__crc_a13_map_export = 0xadfb084f;",
+        "__crc_a13_ops_export = 0x5df7c676;"
+      ]
+    },
+    "tools/include/uapi/linux/bpf.h": {
+      "stock": [
+        "__crc_a13_map_export = 0xadfb084f;",
+        "__crc_a13_ops_export = 0x5df7c676;"
+      ],
+      "failed": [
+        "__crc_a13_map_export = 0x4b754a72;",
+        "__crc_a13_ops_export = 0xbf34a17c;"
+      ],
+      "repaired": [
+        "__crc_a13_map_export = 0xadfb084f;",
+        "__crc_a13_ops_export = 0x5df7c676;"
+      ]
+    }
+  }
+}

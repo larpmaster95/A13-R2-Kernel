@@ -1,89 +1,75 @@
 diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
 --- a/include/uapi/linux/bpf.h
 +++ b/include/uapi/linux/bpf.h
-@@ -112,6 +112,8 @@
- 	BPF_MAP_TYPE_HASH_OF_MAPS,
+@@ -113,6 +113,9 @@
  	BPF_MAP_TYPE_DEVMAP,
  	BPF_MAP_TYPE_SOCKMAP,
-+	/* Preserve the upstream ABI gap for unimplemented map types. */
-+	BPF_MAP_TYPE_RINGBUF = 27,
  };
++
++/* Extension map ID; keep the legacy enum bpf_map_type definition. */
++#define BPF_MAP_TYPE_RINGBUF 27
  
  enum bpf_prog_type {
-@@ -752,7 +754,16 @@
- 	FN(get_netns_cookie),		\
- 	FN(get_current_ancestor_cgroup_id),	\
- 	FN(sk_assign),			\
--	FN(ktime_get_boot_ns),
-+	FN(ktime_get_boot_ns),\
-+	FN(seq_printf),\
-+	FN(seq_write),\
-+	FN(sk_cgroup_id),\
-+	FN(sk_ancestor_cgroup_id),\
-+	FN(ringbuf_output),\
-+	FN(ringbuf_reserve),\
-+	FN(ringbuf_submit),\
-+	FN(ringbuf_discard),\
-+	FN(ringbuf_query),
- 
- /* integer value in 'imm' field of BPF_CALL instruction selects which helper
-  * function eBPF program intends to call
-@@ -765,6 +776,12 @@
+ 	BPF_PROG_TYPE_UNSPEC,
+@@ -764,6 +767,22 @@
+ };
  #undef __BPF_ENUM_FN
  
- /* All flags used by eBPF helper functions, placed here. */
++/* Explicit extension IDs outside the legacy bpf_func_id enum.
++ * The legacy __BPF_FUNC_MAX_ID remains unchanged. Kernel verifier dispatch
++ * explicitly accepts only implemented extension IDs; reserved IDs are not
++ * callable. This keeps existing exported type declarations intact.
++ */
++#define BPF_FUNC_ringbuf_output 130
++#define BPF_FUNC_ringbuf_reserve 131
++#define BPF_FUNC_ringbuf_submit 132
++#define BPF_FUNC_ringbuf_discard 133
++#define BPF_FUNC_ringbuf_query 134
 +#define BPF_RB_NO_WAKEUP (1ULL << 0)
 +#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
 +#define BPF_RINGBUF_BUSY_BIT (1U << 31)
 +#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
 +#define BPF_RINGBUF_HDR_SZ 8
 +
+ /* All flags used by eBPF helper functions, placed here. */
  
  /* BPF_FUNC_skb_store_bytes flags. */
- #define BPF_F_RECOMPUTE_CSUM		(1ULL << 0)
 diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
 --- a/tools/include/uapi/linux/bpf.h
 +++ b/tools/include/uapi/linux/bpf.h
-@@ -112,6 +112,8 @@
- 	BPF_MAP_TYPE_HASH_OF_MAPS,
+@@ -113,6 +113,9 @@
  	BPF_MAP_TYPE_DEVMAP,
  	BPF_MAP_TYPE_SOCKMAP,
-+	/* Preserve the upstream ABI gap for unimplemented map types. */
-+	BPF_MAP_TYPE_RINGBUF = 27,
  };
++
++/* Extension map ID; keep the legacy enum bpf_map_type definition. */
++#define BPF_MAP_TYPE_RINGBUF 27
  
  enum bpf_prog_type {
-@@ -710,7 +712,16 @@
- 	FN(get_netns_cookie),		\
- 	FN(get_current_ancestor_cgroup_id),	\
- 	FN(sk_assign),			\
--	FN(ktime_get_boot_ns),
-+	FN(ktime_get_boot_ns),\
-+	FN(seq_printf),\
-+	FN(seq_write),\
-+	FN(sk_cgroup_id),\
-+	FN(sk_ancestor_cgroup_id),\
-+	FN(ringbuf_output),\
-+	FN(ringbuf_reserve),\
-+	FN(ringbuf_submit),\
-+	FN(ringbuf_discard),\
-+	FN(ringbuf_query),
- 
- /* integer value in 'imm' field of BPF_CALL instruction selects which helper
-  * function eBPF program intends to call
-@@ -723,6 +734,12 @@
+ 	BPF_PROG_TYPE_UNSPEC,
+@@ -722,6 +725,22 @@
+ };
  #undef __BPF_ENUM_FN
  
- /* All flags used by eBPF helper functions, placed here. */
++/* Explicit extension IDs outside the legacy bpf_func_id enum.
++ * The legacy __BPF_FUNC_MAX_ID remains unchanged. Kernel verifier dispatch
++ * explicitly accepts only implemented extension IDs; reserved IDs are not
++ * callable. This keeps existing exported type declarations intact.
++ */
++#define BPF_FUNC_ringbuf_output 130
++#define BPF_FUNC_ringbuf_reserve 131
++#define BPF_FUNC_ringbuf_submit 132
++#define BPF_FUNC_ringbuf_discard 133
++#define BPF_FUNC_ringbuf_query 134
 +#define BPF_RB_NO_WAKEUP (1ULL << 0)
 +#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
 +#define BPF_RINGBUF_BUSY_BIT (1U << 31)
 +#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
 +#define BPF_RINGBUF_HDR_SZ 8
 +
+ /* All flags used by eBPF helper functions, placed here. */
  
  /* BPF_FUNC_skb_store_bytes flags. */
- #define BPF_F_RECOMPUTE_CSUM		(1ULL << 0)
 diff --git a/kernel/bpf/Makefile b/kernel/bpf/Makefile
 --- a/kernel/bpf/Makefile
 +++ b/kernel/bpf/Makefile
@@ -180,7 +166,17 @@ diff --git a/kernel/bpf/map_in_map.c b/kernel/bpf/map_in_map.c
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -1708,7 +1708,15 @@
+@@ -200,6 +200,9 @@
+ {
+ 	BUILD_BUG_ON(ARRAY_SIZE(func_id_str) != __BPF_FUNC_MAX_ID);
+ 
++	if (id == BPF_FUNC_ringbuf_output)
++		return "bpf_ringbuf_output";
++
+ 	if (id >= 0 && id < __BPF_FUNC_MAX_ID && func_id_str[id])
+ 		return func_id_str[id];
+ 	else
+@@ -1708,7 +1711,15 @@
  	if (!map)
  		return 0;
  
@@ -197,7 +193,18 @@ diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
  	switch (map->map_type) {
  	case BPF_MAP_TYPE_PROG_ARRAY:
  		if (func_id != BPF_FUNC_tail_call)
-@@ -1881,7 +1889,13 @@
+@@ -1846,7 +1857,9 @@
+ 	int i, err;
+ 
+ 	/* find function prototype */
+-	if (func_id < 0 || func_id >= __BPF_FUNC_MAX_ID) {
++	/* Only this extension helper is implemented. All other new IDs fail. */
++	if (func_id < 0 || (func_id >= __BPF_FUNC_MAX_ID &&
++			    func_id != BPF_FUNC_ringbuf_output)) {
+ 		verbose("invalid func %s#%d\n", func_id_name(func_id), func_id);
+ 		return -EINVAL;
+ 	}
+@@ -1881,7 +1894,13 @@
  	}
  
  	/* check args */

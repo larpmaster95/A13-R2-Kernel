@@ -22,5 +22,5 @@ subprocess.run(['git','apply','--verbose','--check','--whitespace=error',str(pat
 subprocess.run(['git','apply','--verbose','--whitespace=error',str(patch)],cwd=kernel,env=env,check=True)
 check('after')
 (result/'v07-applied.patch').write_bytes(patch.read_bytes())
-(result/'v07-import.json').write_text(json.dumps({'status':'targeted_output_only_legacy_enum_extension_applied','files':len(manifest),'map_type':27,'implemented_helper_ids':[130],'not_implemented_helper_ids':[131,132,133,134],'boot_ready':False,'note':'No reserve/submit verifier support or Android 15 loader integration. Compile-only candidate.'},indent=2)+'\n')
-print('Targeted ring buffer source patch applied; compile-only, not boot ready.')
+(result/'v07-import.json').write_text(json.dumps({'status':'restricted_reference_candidate_applied','files':len(manifest),'map_type':27,'implemented_helper_ids':[130,131,132,133],'not_implemented_helper_ids':[134],'boot_ready':False,'note':'Restricted reference model; full compile, runtime verifier tests, donor object validation, loader and framework remain unverified. Never flash this candidate.'},indent=2)+'\n')
+print('Restricted ring buffer reference candidate applied; compile-only, not boot ready.')

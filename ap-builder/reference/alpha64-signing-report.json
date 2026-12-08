@@ -1,0 +1,38 @@
+{
+  "status": "DEVELOPER SIGNED EXPERIMENTAL AP - DEVICE TRUST NOT VALIDATED",
+  "device_trust": "UNVERIFIED; Samsung proprietary trailer not reproduced",
+  "runtime_storage_unlock": "UNVERIFIED",
+  "full_hardware_support": "UNVERIFIED",
+  "avb_flags": 0,
+  "signing": "developer RSA4096, not Samsung",
+  "device_writes": false,
+  "modified_partition_fec": false,
+  "allocated_bytes": 5360320512,
+  "remaining_bytes": 1413480448,
+  "developer_signatures_verified": true,
+  "roundtrip_verified": true,
+  "ap_sha256": "a36b5ccc1ba30475654d0855e1b29dcbca3bf67b64aadb53d1940288a15512b7",
+  "ap_bytes": 4978483200,
+  "partitions": {
+    "system": {
+      "bytes": 3321032704,
+      "sha256": "7717f196cdddd4358b32b6de1c1e2cdaed3b92deb5809ad0b7a07e2322bcff88"
+    },
+    "odm": {
+      "bytes": 4349952,
+      "sha256": "36bbb19956b6da03340f8145ffdb7b2072d236c017a8581074dbada55239f544"
+    },
+    "product": {
+      "bytes": 1067966464,
+      "sha256": "b0838a7d76eddcf0f53d0cf8efb41e9642bdbf511a122e2819b048ba535acf5b"
+    },
+    "system_ext": {
+      "bytes": 204713984,
+      "sha256": "98b97d62e76306a2b7a7eb23cdda85213ae1e68fc2269d14893697942d5f754d"
+    },
+    "vendor": {
+      "bytes": 758837248,
+      "sha256": "4e05f106c79cf8ca3f17a2662b1ec996407acf2a0ac2e74df5bac692b90fa6ab"
+    }
+  }
+}

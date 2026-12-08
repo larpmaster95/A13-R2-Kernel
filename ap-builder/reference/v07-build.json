@@ -1,0 +1,176 @@
+{
+  "v07-import": {
+    "status": "targeted_output_only_legacy_enum_extension_applied",
+    "files": 11,
+    "map_type": 27,
+    "implemented_helper_ids": [
+      130
+    ],
+    "not_implemented_helper_ids": [
+      131,
+      132,
+      133,
+      134
+    ],
+    "boot_ready": false,
+    "note": "No reserve/submit verifier support or Android 15 loader integration. Compile-only candidate."
+  },
+  "abi-summary": {
+    "firmware": "A136BXXSDDYK2",
+    "expected_release": "4.14.186-28583815",
+    "generated_release": "4.14.186-28583815",
+    "release_matches": true,
+    "v03": {
+      "references": 1085,
+      "counts": {
+        "kernel_match": 607,
+        "kernel_mismatch": 404,
+        "external_match": 74
+      },
+      "unique_kernel_mismatches": 241,
+      "module_layout": "0x6ab55cad"
+    },
+    "current": {
+      "references": 1085,
+      "counts": {
+        "kernel_match": 1011,
+        "external_match": 74
+      },
+      "unique_kernel_mismatches": 0,
+      "module_layout": "0x4103004f"
+    },
+    "per_module": {
+      "bt_drv_connac1x.ko": {
+        "references": 100,
+        "counts": {
+          "kernel_match": 81,
+          "external_match": 19
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "connfem.ko": {
+        "references": 50,
+        "counts": {
+          "kernel_match": 50
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "fmradio_drv_mt6631_6635.ko": {
+        "references": 93,
+        "counts": {
+          "kernel_match": 85,
+          "external_match": 8
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "fpsgo.ko": {
+        "references": 2,
+        "counts": {
+          "kernel_match": 2
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "gps_drv.ko": {
+        "references": 83,
+        "counts": {
+          "kernel_match": 63,
+          "external_match": 20
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "met.ko": {
+        "references": 149,
+        "counts": {
+          "kernel_match": 149
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "wlan_drv_gen4m.ko": {
+        "references": 315,
+        "counts": {
+          "kernel_match": 295,
+          "external_match": 20
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "wmt_chrdev_wifi.ko": {
+        "references": 44,
+        "counts": {
+          "kernel_match": 37,
+          "external_match": 7
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      },
+      "wmt_drv.ko": {
+        "references": 249,
+        "counts": {
+          "kernel_match": 249
+        },
+        "unique_kernel_mismatches": 0,
+        "module_layout": "0x4103004f"
+      }
+    },
+    "note": "CRC equality is not proof of ABI or runtime compatibility. No module loading, signing, security validation or boot test performed."
+  },
+  "erofs-export-regression": {
+    "changed": [],
+    "removed": [],
+    "added": [],
+    "verified_references": 1085,
+    "release_matches": true,
+    "static_gate_passed": true,
+    "note": "Static checks only; no runtime or signing validation."
+  },
+  "final-erofs-config": {
+    "changes": [
+      {
+        "key": "CONFIG_EROFS_FS",
+        "stock": "n",
+        "actual": "y"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_CLUSTER_PAGE_LIMIT",
+        "stock": null,
+        "actual": "1"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_DEBUG",
+        "stock": null,
+        "actual": "n"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_POSIX_ACL",
+        "stock": null,
+        "actual": "y"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_SECURITY",
+        "stock": null,
+        "actual": "y"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_XATTR",
+        "stock": null,
+        "actual": "y"
+      },
+      {
+        "key": "CONFIG_EROFS_FS_ZIP",
+        "stock": null,
+        "actual": "y"
+      }
+    ],
+    "unexpected_changes": [],
+    "erofs_enabled": true,
+    "static_gate_passed": true
+  },
+  "image-hashes": "8d093ecb19df1ce2a36d391846b40f048aeaf45f8bc819b2c4ebca3e2dedf7eb  /home/runner/work/A13-R2-Kernel/A13-R2-Kernel/work/out/arch/arm64/boot/Image\nb52ea991947bcc66293e5e3da67afa14e95d2233a9a4d4094a06848b954b9970  /home/runner/work/A13-R2-Kernel/A13-R2-Kernel/work/out/arch/arm64/boot/Image.gz\n",
+  "complete": "v0.7 targeted output-only candidate compiled and passed existing static config/ABI gates. Not Android 15 ready. No installation package created.\n"
+}

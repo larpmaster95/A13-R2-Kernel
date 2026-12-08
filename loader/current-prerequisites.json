@@ -1,0 +1,64 @@
+{
+  "status": "NOT RUNTIME VALIDATED",
+  "android15_loader_ready": false,
+  "apis": {
+    "BPF_PROG_QUERY": {
+      "uapi_declared": true,
+      "implementation_mentions": [
+        "kernel/bpf/syscall.c"
+      ]
+    },
+    "BPF_CGROUP_INET4_BIND": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_INET6_BIND": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_PROG_TYPE_CGROUP_SOCK_ADDR": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_INET4_CONNECT": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_INET6_CONNECT": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_UDP4_SENDMSG": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_UDP6_SENDMSG": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_UDP4_RECVMSG": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    },
+    "BPF_CGROUP_UDP6_RECVMSG": {
+      "uapi_declared": false,
+      "implementation_mentions": []
+    }
+  },
+  "missing_uapi": [
+    "BPF_CGROUP_INET4_BIND",
+    "BPF_CGROUP_INET6_BIND",
+    "BPF_PROG_TYPE_CGROUP_SOCK_ADDR",
+    "BPF_CGROUP_INET4_CONNECT",
+    "BPF_CGROUP_INET6_CONNECT",
+    "BPF_CGROUP_UDP4_SENDMSG",
+    "BPF_CGROUP_UDP6_SENDMSG",
+    "BPF_CGROUP_UDP4_RECVMSG",
+    "BPF_CGROUP_UDP6_RECVMSG"
+  ],
+  "notes": [
+    "AOSP Android 15 NetBpfLoad.cpp and BpfHandler.cpp both check the kernel version.",
+    "Do not alter minimum kernel version, program attachment, or success properties based on this inventory.",
+    "Even all source matches would require runtime API and networking tests."
+  ]
+}

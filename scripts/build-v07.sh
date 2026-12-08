@@ -17,16 +17,30 @@ test -f "$work/kernel/arch/arm64/configs/a13x_defconfig"
 head -n 6 "$work/kernel/Makefile" | tee "$results/source-version.txt"
 cp "$work/kernel/arch/arm64/configs/a13x_defconfig" "$results/source-defconfig.txt"
 python3 "$root/scripts/apply-targeted-ringbuf.py" --kernel "$work/kernel" --results "$results"
+python3 "$root/scripts/apply-cgroup-query.py" --kernel "$work/kernel" --results "$results"
+python3 "$root/tests/test_reference_model.py" "$work/kernel" | tee "$results/reference-host-tests.txt"
+python3 "$root/tests/test_query_wire.py" "$work/kernel" | tee "$results/query-host-tests.txt"
+python3 "$root/loader/check_kernel_prerequisites.py" "$work/kernel" --output "$results/android15-prerequisites.json"
+aarch64-linux-gnu-g++ -std=c++17 -Wall -Wextra -Werror -static -O2 "$root/loader/a13_network_preflight.cpp" -o "$results/a13-network-preflight-arm64"
+aarch64-linux-gnu-gcc -Wall -Wextra -Werror -static -O2 "$root/tests/ringbuf_verifier_test.c" -o "$results/ringbuf-verifier-test-arm64"
 
 # Toolchain versions from the Samsung archive's build script. Official AOSP branches.
-curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$work/clang.tar.gz"
-tar -xzf "$work/clang.tar.gz" -C "$work/clang"
+cache="${HOME}/.cache/a13-toolchain"
+mkdir -p "$cache"
+archive_clang="$cache/clang-r383902.tar.gz"
+expected_clang=942afcb1305d173186a5b1c15ca6fad444e5d3e9f4367b4edb573004d19f2d31
+if [[ ! -f "$archive_clang" ]]; then
+  curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$archive_clang.partial"
+  printf '%s  %s\n' "$expected_clang" "$archive_clang.partial" | sha256sum -c -
+  mv "$archive_clang.partial" "$archive_clang"
+fi
+printf '%s  %s\n' "$expected_clang" "$archive_clang" | sha256sum -c -
+tar -xzf "$archive_clang" -C "$work/clang"
 # Use Ubuntu's matched ARM64 cross GCC/binutils for ancillary tools.
 # Clang is still Samsung's specified compiler; no source/config changes.
 # A private tool directory prevents Clang's external assembler search from
 # falling back to the x86 host assembler.
-sha256sum "$work/clang.tar.gz" > "$results/clang-archive-sha256.txt"
-rm "$work/clang.tar.gz"
+sha256sum "$archive_clang" > "$results/clang-archive-sha256.txt"
 cc="$work/clang/bin/clang"
 "$cc" --version | tee "$results/clang-version.txt"
 shim="$work/cross-bin"
@@ -105,4 +119,4 @@ python3 "$root/scripts/erofs-audit.py" abi --root "$root" --results "$results"
 find "$work/out/arch/arm64/boot" -maxdepth 1 -type f \( -name Image -o -name Image.gz \) -exec sha256sum {} + > "$results/image-hashes.txt"
 test -s "$results/image-hashes.txt"
 find "$work/out" -name '*.ko' -printf '%P\n' | sort > "$results/modules.txt"
-printf 'v0.7 targeted output-only candidate compiled and passed existing static config/ABI gates. Not Android 15 ready. No installation package created.\n' > "$results/COMPLETE.txt"
+printf 'v0.8 restricted reference candidate compiled and passed existing static config/ABI gates. Runtime verifier and Android 15 compatibility NOT validated. No installation package created.\n' > "$results/COMPLETE.txt"

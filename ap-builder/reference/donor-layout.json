@@ -1,0 +1,153 @@
+{
+  "firmware": "AP_A146PXXUBEYF5_A146PXXUBEYF5_MQB97294981_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5.zip",
+  "ap_member": "AP_A146PXXUBEYF5_A146PXXUBEYF5_MQB97294981_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+  "layout": {
+    "metadata_version": "10.0",
+    "metadata_max_bytes": 65536,
+    "slot_count": 2,
+    "slot": 0,
+    "logical_block_bytes": 4096,
+    "super_device_bytes": 9017753600,
+    "partitions": [
+      {
+        "name": "system",
+        "bytes": 5061636096,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 1048576,
+            "bytes": 5061636096
+          }
+        ]
+      },
+      {
+        "name": "odm",
+        "bytes": 2125824,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5063573504,
+            "bytes": 2125824
+          }
+        ]
+      },
+      {
+        "name": "odm_dlkm",
+        "bytes": 348160,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5066719232,
+            "bytes": 348160
+          }
+        ]
+      },
+      {
+        "name": "product",
+        "bytes": 1837309952,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5067767808,
+            "bytes": 1837309952
+          }
+        ]
+      },
+      {
+        "name": "system_dlkm",
+        "bytes": 10506240,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 6905921536,
+            "bytes": 10506240
+          }
+        ]
+      },
+      {
+        "name": "system_ext",
+        "bytes": 458436608,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 6917455872,
+            "bytes": 458436608
+          }
+        ]
+      },
+      {
+        "name": "vendor",
+        "bytes": 1238679552,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 7376732160,
+            "bytes": 1238679552
+          }
+        ]
+      },
+      {
+        "name": "vendor_dlkm",
+        "bytes": 34312192,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 8616148992,
+            "bytes": 34312192
+          }
+        ]
+      }
+    ],
+    "metadata_copy": "primary"
+  },
+  "helper_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    23,
+    26,
+    31,
+    35,
+    39,
+    40,
+    43,
+    45,
+    46,
+    47,
+    50,
+    68,
+    112,
+    113,
+    114,
+    115,
+    125,
+    130,
+    131,
+    132
+  ]
+}

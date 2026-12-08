@@ -1,3 +1,33 @@
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -310,6 +310,15 @@
+ #ifdef CONFIG_BPF_SYSCALL
+ DECLARE_PER_CPU(int, bpf_prog_active);
+ 
++struct vm_area_struct;
++struct poll_table_struct;
++extern const struct bpf_func_proto bpf_ringbuf_output_proto;
++extern const struct bpf_func_proto bpf_ringbuf_reserve_proto;
++extern const struct bpf_func_proto bpf_ringbuf_submit_proto;
++extern const struct bpf_func_proto bpf_ringbuf_discard_proto;
++int a13_ringbuf_mmap(struct bpf_map *map, struct vm_area_struct *vma);
++unsigned int a13_ringbuf_poll(struct bpf_map *map, struct file *file,
++                            struct poll_table_struct *pts);
+ extern const struct file_operations bpf_map_fops;
+ extern const struct file_operations bpf_prog_fops;
+ 
+diff --git a/include/linux/bpf_types.h b/include/linux/bpf_types.h
+--- a/include/linux/bpf_types.h
++++ b/include/linux/bpf_types.h
+@@ -20,6 +20,7 @@
+ BPF_PROG_TYPE(BPF_PROG_TYPE_PERF_EVENT, perf_event_prog_ops)
+ #endif
+ 
++BPF_MAP_TYPE(BPF_MAP_TYPE_RINGBUF, ringbuf_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_ARRAY, array_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_PERCPU_ARRAY, percpu_array_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_PROG_ARRAY, prog_array_map_ops)
 diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
 --- a/include/uapi/linux/bpf.h
 +++ b/include/uapi/linux/bpf.h
@@ -34,42 +64,6 @@ diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
  /* All flags used by eBPF helper functions, placed here. */
  
  /* BPF_FUNC_skb_store_bytes flags. */
-diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
---- a/tools/include/uapi/linux/bpf.h
-+++ b/tools/include/uapi/linux/bpf.h
-@@ -113,6 +113,9 @@
- 	BPF_MAP_TYPE_DEVMAP,
- 	BPF_MAP_TYPE_SOCKMAP,
- };
-+
-+/* Extension map ID; keep the legacy enum bpf_map_type definition. */
-+#define BPF_MAP_TYPE_RINGBUF 27
- 
- enum bpf_prog_type {
- 	BPF_PROG_TYPE_UNSPEC,
-@@ -722,6 +725,22 @@
- };
- #undef __BPF_ENUM_FN
- 
-+/* Explicit extension IDs outside the legacy bpf_func_id enum.
-+ * The legacy __BPF_FUNC_MAX_ID remains unchanged. Kernel verifier dispatch
-+ * explicitly accepts only implemented extension IDs; reserved IDs are not
-+ * callable. This keeps existing exported type declarations intact.
-+ */
-+#define BPF_FUNC_ringbuf_output 130
-+#define BPF_FUNC_ringbuf_reserve 131
-+#define BPF_FUNC_ringbuf_submit 132
-+#define BPF_FUNC_ringbuf_discard 133
-+#define BPF_FUNC_ringbuf_query 134
-+#define BPF_RB_NO_WAKEUP (1ULL << 0)
-+#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
-+#define BPF_RINGBUF_BUSY_BIT (1U << 31)
-+#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
-+#define BPF_RINGBUF_HDR_SZ 8
-+
- /* All flags used by eBPF helper functions, placed here. */
- 
- /* BPF_FUNC_skb_store_bytes flags. */
 diff --git a/kernel/bpf/Makefile b/kernel/bpf/Makefile
 --- a/kernel/bpf/Makefile
 +++ b/kernel/bpf/Makefile
@@ -82,74 +76,6 @@ diff --git a/kernel/bpf/Makefile b/kernel/bpf/Makefile
  obj-$(CONFIG_BPF_SYSCALL) += hashtab.o arraymap.o percpu_freelist.o bpf_lru_list.o lpm_trie.o map_in_map.o
  ifeq ($(CONFIG_NET),y)
  obj-$(CONFIG_BPF_SYSCALL) += devmap.o
-diff --git a/include/linux/bpf_types.h b/include/linux/bpf_types.h
---- a/include/linux/bpf_types.h
-+++ b/include/linux/bpf_types.h
-@@ -20,6 +20,7 @@
- BPF_PROG_TYPE(BPF_PROG_TYPE_PERF_EVENT, perf_event_prog_ops)
- #endif
- 
-+BPF_MAP_TYPE(BPF_MAP_TYPE_RINGBUF, ringbuf_map_ops)
- BPF_MAP_TYPE(BPF_MAP_TYPE_ARRAY, array_map_ops)
- BPF_MAP_TYPE(BPF_MAP_TYPE_PERCPU_ARRAY, percpu_array_map_ops)
- BPF_MAP_TYPE(BPF_MAP_TYPE_PROG_ARRAY, prog_array_map_ops)
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -310,6 +310,12 @@
- #ifdef CONFIG_BPF_SYSCALL
- DECLARE_PER_CPU(int, bpf_prog_active);
- 
-+struct vm_area_struct;
-+struct poll_table_struct;
-+extern const struct bpf_func_proto bpf_ringbuf_output_proto;
-+int a13_ringbuf_mmap(struct bpf_map *map, struct vm_area_struct *vma);
-+unsigned int a13_ringbuf_poll(struct bpf_map *map, struct file *file,
-+                            struct poll_table_struct *pts);
- extern const struct file_operations bpf_map_fops;
- extern const struct file_operations bpf_prog_fops;
- 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -23,6 +23,8 @@
- #include <linux/version.h>
- #include <linux/kernel.h>
- #include <linux/idr.h>
-+#include <linux/mm.h>
-+#include <linux/poll.h>
- 
- #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PROG_ARRAY || \
- 			   (map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
-@@ -312,7 +314,28 @@
- 	return -EINVAL;
- }
- 
-+/* Only the new ring buffer map supports mmap/poll. Keep existing map ABI. */
-+static int bpf_map_mmap(struct file *file, struct vm_area_struct *vma)
-+{
-+    struct bpf_map *map = file->private_data;
-+
-+    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
-+        return -EOPNOTSUPP;
-+    return a13_ringbuf_mmap(map, vma);
-+}
-+
-+static unsigned int bpf_map_poll(struct file *file, poll_table *pts)
-+{
-+    struct bpf_map *map = file->private_data;
-+
-+    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
-+        return DEFAULT_POLLMASK;
-+    return a13_ringbuf_poll(map, file, pts);
-+}
-+
- const struct file_operations bpf_map_fops = {
-+    .mmap = bpf_map_mmap,
-+    .poll = bpf_map_poll,
- #ifdef CONFIG_PROC_FS
- 	.show_fdinfo	= bpf_map_show_fdinfo,
- #endif
 diff --git a/kernel/bpf/map_in_map.c b/kernel/bpf/map_in_map.c
 --- a/kernel/bpf/map_in_map.c
 +++ b/kernel/bpf/map_in_map.c
@@ -163,93 +89,11 @@ diff --git a/kernel/bpf/map_in_map.c b/kernel/bpf/map_in_map.c
  		fdput(f);
  		return ERR_PTR(-ENOTSUPP);
  	}
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -200,6 +200,9 @@
- {
- 	BUILD_BUG_ON(ARRAY_SIZE(func_id_str) != __BPF_FUNC_MAX_ID);
- 
-+	if (id == BPF_FUNC_ringbuf_output)
-+		return "bpf_ringbuf_output";
-+
- 	if (id >= 0 && id < __BPF_FUNC_MAX_ID && func_id_str[id])
- 		return func_id_str[id];
- 	else
-@@ -1708,7 +1711,15 @@
- 	if (!map)
- 		return 0;
- 
--	/* We need a two way check, first is from map perspective ... */
-+	/* Ring buffers have no key/value lookup ABI. */
-+    if (map->map_type == BPF_MAP_TYPE_RINGBUF &&
-+        func_id != BPF_FUNC_ringbuf_output)
-+        goto error;
-+    if (func_id == BPF_FUNC_ringbuf_output &&
-+        map->map_type != BPF_MAP_TYPE_RINGBUF)
-+        goto error;
-+
-+    /* We need a two way check, first is from map perspective ... */
- 	switch (map->map_type) {
- 	case BPF_MAP_TYPE_PROG_ARRAY:
- 		if (func_id != BPF_FUNC_tail_call)
-@@ -1846,7 +1857,9 @@
- 	int i, err;
- 
- 	/* find function prototype */
--	if (func_id < 0 || func_id >= __BPF_FUNC_MAX_ID) {
-+	/* Only this extension helper is implemented. All other new IDs fail. */
-+	if (func_id < 0 || (func_id >= __BPF_FUNC_MAX_ID &&
-+			    func_id != BPF_FUNC_ringbuf_output)) {
- 		verbose("invalid func %s#%d\n", func_id_name(func_id), func_id);
- 		return -EINVAL;
- 	}
-@@ -1881,7 +1894,13 @@
- 	}
- 
- 	/* check args */
--	err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
-+	if (func_id == BPF_FUNC_ringbuf_output &&
-+        (!capable(CAP_SYS_ADMIN) || cur_regs(env)[BPF_REG_2].type != PTR_TO_STACK)) {
-+        verbose("ringbuf output requires privileged load and initialized stack\n");
-+        return -EACCES;
-+    }
-+
-+    err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
- 	if (err)
- 		return err;
- 	err = check_func_arg(env, BPF_REG_2, fn->arg2_type, &meta);
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -483,6 +483,8 @@
- 		return &bpf_ktime_get_ns_proto;
- 	case BPF_FUNC_ktime_get_boot_ns:
- 		return &bpf_ktime_get_boot_ns_proto;
-+	case BPF_FUNC_ringbuf_output:
-+		return &bpf_ringbuf_output_proto;
- 	case BPF_FUNC_tail_call:
- 		return &bpf_tail_call_proto;
- 	case BPF_FUNC_get_current_pid_tgid:
-diff --git a/net/core/filter.c b/net/core/filter.c
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3189,6 +3189,10 @@
- 		return &bpf_ktime_get_ns_proto;
- 	case BPF_FUNC_ktime_get_boot_ns:
- 		return &bpf_ktime_get_boot_ns_proto;
-+#ifdef CONFIG_BPF_SYSCALL
-+	case BPF_FUNC_ringbuf_output:
-+		return &bpf_ringbuf_output_proto;
-+#endif
- 	case BPF_FUNC_trace_printk:
- 		if (capable(CAP_SYS_ADMIN))
- 			return bpf_get_trace_printk_proto();
 diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/ringbuf.c
-@@ -0,0 +1,446 @@
+@@ -0,0 +1,495 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/* Ring buffer implementation adapted from supplied PhoenixKernel snapshot.
 + * Original upstream: Andrii Nakryiko, commit 457f44363a88.
@@ -696,3 +540,539 @@ new file mode 100644
 +	.arg3_type	= ARG_CONST_SIZE_OR_ZERO,
 +	.arg4_type	= ARG_ANYTHING,
 +};
++
++/* A13 compile-only reference helpers. The verifier restricts reservations
++ * to constant sizes and disallows pointer escape. Clear the full sample to
++ * prevent disclosure of stale ring data even when a caller writes only part.
++ */
++BPF_CALL_3(bpf_ringbuf_reserve, struct bpf_map *, map, u64, size, u64, flags)
++{
++	struct bpf_ringbuf_map *rb_map;
++	void *rec;
++
++	if (flags || !size || size > 4096)
++		return 0;
++	rb_map = container_of(map, struct bpf_ringbuf_map, map);
++	rec = __bpf_ringbuf_reserve(rb_map->rb, size);
++	if (rec)
++		memset(rec, 0, size);
++	return (unsigned long)rec;
++}
++
++BPF_CALL_2(bpf_ringbuf_submit, void *, rec, u64, flags)
++{
++	bpf_ringbuf_commit(rec, flags, false);
++	return 0;
++}
++
++BPF_CALL_2(bpf_ringbuf_discard, void *, rec, u64, flags)
++{
++	bpf_ringbuf_commit(rec, flags, true);
++	return 0;
++}
++
++/* These are private verifier-dispatched prototypes. Do not expose the
++ * reserve result as an ordinary integer or use generic argument handling.
++ */
++const struct bpf_func_proto bpf_ringbuf_reserve_proto = {
++	.func = bpf_ringbuf_reserve,
++	.ret_type = RET_INTEGER,
++	.arg1_type = ARG_CONST_MAP_PTR,
++	.arg2_type = ARG_ANYTHING,
++	.arg3_type = ARG_ANYTHING,
++};
++const struct bpf_func_proto bpf_ringbuf_submit_proto = {
++	.func = bpf_ringbuf_submit,
++	.ret_type = RET_VOID,
++};
++const struct bpf_func_proto bpf_ringbuf_discard_proto = {
++	.func = bpf_ringbuf_discard,
++	.ret_type = RET_VOID,
++};
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -23,6 +23,8 @@
+ #include <linux/version.h>
+ #include <linux/kernel.h>
+ #include <linux/idr.h>
++#include <linux/mm.h>
++#include <linux/poll.h>
+ 
+ #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PROG_ARRAY || \
+ 			   (map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
+@@ -312,7 +314,28 @@
+ 	return -EINVAL;
+ }
+ 
++/* Only the new ring buffer map supports mmap/poll. Keep existing map ABI. */
++static int bpf_map_mmap(struct file *file, struct vm_area_struct *vma)
++{
++    struct bpf_map *map = file->private_data;
++
++    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
++        return -EOPNOTSUPP;
++    return a13_ringbuf_mmap(map, vma);
++}
++
++static unsigned int bpf_map_poll(struct file *file, poll_table *pts)
++{
++    struct bpf_map *map = file->private_data;
++
++    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
++        return DEFAULT_POLLMASK;
++    return a13_ringbuf_poll(map, file, pts);
++}
++
+ const struct file_operations bpf_map_fops = {
++    .mmap = bpf_map_mmap,
++    .poll = bpf_map_poll,
+ #ifdef CONFIG_PROC_FS
+ 	.show_fdinfo	= bpf_map_show_fdinfo,
+ #endif
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -177,6 +177,21 @@
+ 	va_end(args);
+ }
+ 
++/* Private verifier tags. Do not extend ABI-visible enum definitions. */
++#define A13_RING_OR_NULL ((enum bpf_reg_type)9)
++#define A13_RING_PTR ((enum bpf_reg_type)10)
++
++static bool a13_ring_reg(const struct bpf_reg_state *r)
++{
++	return r->type == A13_RING_OR_NULL || r->type == A13_RING_PTR;
++}
++
++static bool a13_ring_ref_helper(int id)
++{
++	return id == BPF_FUNC_ringbuf_reserve || id == BPF_FUNC_ringbuf_submit ||
++	       id == BPF_FUNC_ringbuf_discard;
++}
++
+ /* string representation of 'enum bpf_reg_type' */
+ static const char * const reg_type_str[] = {
+ 	[NOT_INIT]		= "?",
+@@ -188,6 +203,8 @@
+ 	[PTR_TO_STACK]		= "fp",
+ 	[PTR_TO_PACKET]		= "pkt",
+ 	[PTR_TO_PACKET_END]	= "pkt_end",
++	[A13_RING_OR_NULL] = "ring_or_null",
++	[A13_RING_PTR] = "ring_ptr",
+ };
+ 
+ #define __BPF_FUNC_STR_FN(x) [BPF_FUNC_ ## x] = __stringify(bpf_ ## x)
+@@ -199,6 +216,15 @@
+ static const char *func_id_name(int id)
+ {
+ 	BUILD_BUG_ON(ARRAY_SIZE(func_id_str) != __BPF_FUNC_MAX_ID);
++
++	if (id == BPF_FUNC_ringbuf_output)
++		return "bpf_ringbuf_output";
++	if (id == BPF_FUNC_ringbuf_reserve)
++		return "bpf_ringbuf_reserve";
++	if (id == BPF_FUNC_ringbuf_submit)
++		return "bpf_ringbuf_submit";
++	if (id == BPF_FUNC_ringbuf_discard)
++		return "bpf_ringbuf_discard";
+ 
+ 	if (id >= 0 && id < __BPF_FUNC_MAX_ID && func_id_str[id])
+ 		return func_id_str[id];
+@@ -1139,6 +1165,9 @@
+ static bool __is_pointer_value(bool allow_ptr_leaks,
+ 			       const struct bpf_reg_state *reg)
+ {
++	/* Even privileged programs must never expose a reserved record pointer. */
++	if (a13_ring_reg(reg))
++		return true;
+ 	if (allow_ptr_leaks)
+ 		return false;
+ 
+@@ -1325,7 +1354,18 @@
+ 	/* for access checks, reg->off is just part of off */
+ 	off += reg->off;
+ 
+-	if (reg->type == PTR_TO_MAP_VALUE) {
++	if (reg->type == A13_RING_PTR) {
++		/* raw is the constant reservation size, and offsets never vary. */
++		if (reg->off || !tnum_equals_const(reg->var_off, 0) ||
++		    off < 0 || size > reg->raw || off > reg->raw - size ||
++		    (t == BPF_WRITE && value_regno >= 0 &&
++		     regs[value_regno].type != SCALAR_VALUE)) {
++			verbose("A13 ring buffer: invalid access\n");
++			return -EACCES;
++		}
++		if (t == BPF_READ && value_regno >= 0)
++			mark_reg_unknown(regs, value_regno);
++	} else if (reg->type == PTR_TO_MAP_VALUE) {
+ 		if (t == BPF_WRITE && value_regno >= 0 &&
+ 		    is_pointer_value(env, value_regno)) {
+ 			verbose("R%d leaks addr into map\n", value_regno);
+@@ -1708,7 +1748,15 @@
+ 	if (!map)
+ 		return 0;
+ 
+-	/* We need a two way check, first is from map perspective ... */
++	/* Ring buffers have no key/value lookup ABI. */
++    if (map->map_type == BPF_MAP_TYPE_RINGBUF &&
++        func_id != BPF_FUNC_ringbuf_output)
++        goto error;
++    if (func_id == BPF_FUNC_ringbuf_output &&
++        map->map_type != BPF_MAP_TYPE_RINGBUF)
++        goto error;
++
++    /* We need a two way check, first is from map perspective ... */
+ 	switch (map->map_type) {
+ 	case BPF_MAP_TYPE_PROG_ARRAY:
+ 		if (func_id != BPF_FUNC_tail_call)
+@@ -1837,6 +1885,70 @@
+ 	}
+ }
+ 
++/* Restricted reference model: exactly one reservation, no spills,
++ * no pointer arithmetic, no implicit exits. Every outstanding reference
++ * has at least one register alias. Branch copies retain the complete
++ * alias set through the existing verifier state copy mechanism.
++ * Unsupported valid programs fail closed rather than bypass validation.
++ */
++static unsigned int a13_ring_aliases(struct bpf_reg_state *regs)
++{
++	unsigned int i, n = 0;
++	for (i = 0; i < MAX_BPF_REG; i++)
++		if (a13_ring_reg(&regs[i]))
++			n++;
++	return n;
++}
++
++static int a13_ring_check_call(struct bpf_verifier_env *env, int id,
++			       const struct bpf_func_proto *fn)
++{
++	struct bpf_reg_state *r = cur_regs(env);
++	unsigned long size = 0;
++	unsigned int i;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	if (check_reg_arg(env, BPF_REG_1, SRC_OP) ||
++	    check_reg_arg(env, BPF_REG_2, SRC_OP))
++		return -EACCES;
++	if (id == BPF_FUNC_ringbuf_reserve) {
++		if (fn != &bpf_ringbuf_reserve_proto || a13_ring_aliases(r) ||
++		    r[1].type != CONST_PTR_TO_MAP || !r[1].map_ptr ||
++		    r[1].map_ptr->map_type != BPF_MAP_TYPE_RINGBUF || r[1].off ||
++		    !tnum_equals_const(r[1].var_off, 0) ||
++		    r[2].type != SCALAR_VALUE || !tnum_is_const(r[2].var_off) ||
++		    !r[2].var_off.value || r[2].var_off.value > 4096 ||
++		    check_reg_arg(env, BPF_REG_3, SRC_OP) ||
++		    r[3].type != SCALAR_VALUE || !tnum_equals_const(r[3].var_off, 0))
++			return -EACCES;
++		size = r[2].var_off.value;
++	} else {
++		if ((id == BPF_FUNC_ringbuf_submit && fn != &bpf_ringbuf_submit_proto) ||
++		    (id == BPF_FUNC_ringbuf_discard && fn != &bpf_ringbuf_discard_proto) ||
++		    r[1].type != A13_RING_PTR || r[1].off ||
++		    !tnum_equals_const(r[1].var_off, 0) ||
++		    r[2].type != SCALAR_VALUE || !tnum_is_const(r[2].var_off) ||
++		    (r[2].var_off.value & ~(BPF_RB_NO_WAKEUP | BPF_RB_FORCE_WAKEUP)))
++			return -EACCES;
++		/* Invalidate every alias, not merely the helper argument. */
++		for (i = 0; i < MAX_BPF_REG; i++)
++			if (a13_ring_reg(&r[i]))
++				mark_reg_not_init(r, i);
++	}
++	for (i = 0; i < CALLER_SAVED_REGS; i++) {
++		mark_reg_not_init(r, caller_saved[i]);
++		check_reg_arg(env, caller_saved[i], DST_OP_NO_MARK);
++	}
++	if (id == BPF_FUNC_ringbuf_reserve) {
++		r[0].type = A13_RING_OR_NULL;
++		mark_reg_known_zero(r, 0);
++		r[0].off = 0;
++		r[0].raw = size;
++	}
++	return 0;
++}
++
+ static int check_call(struct bpf_verifier_env *env, int func_id, int insn_idx)
+ {
+ 	const struct bpf_func_proto *fn = NULL;
+@@ -1846,7 +1958,10 @@
+ 	int i, err;
+ 
+ 	/* find function prototype */
+-	if (func_id < 0 || func_id >= __BPF_FUNC_MAX_ID) {
++	/* Only this extension helper is implemented. All other new IDs fail. */
++	if (func_id < 0 || (func_id >= __BPF_FUNC_MAX_ID &&
++			    func_id != BPF_FUNC_ringbuf_output &&
++			    !a13_ring_ref_helper(func_id))) {
+ 		verbose("invalid func %s#%d\n", func_id_name(func_id), func_id);
+ 		return -EINVAL;
+ 	}
+@@ -1864,6 +1979,9 @@
+ 		verbose("cannot call GPL only function from proprietary program\n");
+ 		return -EINVAL;
+ 	}
++
++	if (a13_ring_ref_helper(func_id))
++		return a13_ring_check_call(env, func_id, fn);
+ 
+ 	changes_data = bpf_helper_changes_pkt_data(fn->func);
+ 
+@@ -1881,7 +1999,13 @@
+ 	}
+ 
+ 	/* check args */
+-	err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
++	if (func_id == BPF_FUNC_ringbuf_output &&
++        (!capable(CAP_SYS_ADMIN) || cur_regs(env)[BPF_REG_2].type != PTR_TO_STACK)) {
++        verbose("ringbuf output requires privileged load and initialized stack\n");
++        return -EACCES;
++    }
++
++    err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
+ 	if (err)
+ 		return err;
+ 	err = check_func_arg(env, BPF_REG_2, fn->arg2_type, &meta);
+@@ -3228,6 +3352,24 @@
+ 	}
+ }
+ 
++static void a13_ring_refine(struct bpf_verifier_state *state, bool is_null)
++{
++	unsigned int i;
++	for (i = 0; i < MAX_BPF_REG; i++) {
++		struct bpf_reg_state *r = &state->regs[i];
++		if (r->type != A13_RING_OR_NULL)
++			continue;
++		if (is_null) {
++			r->type = SCALAR_VALUE;
++			__mark_reg_known_zero(r);
++			r->off = 0;
++			r->raw = 0;
++		} else {
++			r->type = A13_RING_PTR;
++		}
++	}
++}
++
+ static int check_cond_jmp_op(struct bpf_verifier_env *env,
+ 			     struct bpf_insn *insn, int *insn_idx)
+ {
+@@ -3324,6 +3466,15 @@
+ 	} else if (dst_reg->type == SCALAR_VALUE) {
+ 		reg_set_min_max(&other_branch->regs[insn->dst_reg],
+ 					dst_reg, insn->imm, opcode);
++	}
++
++	/* Private reservation pointers can only be tested against zero. */
++	if (dst_reg->type == A13_RING_OR_NULL &&
++	    BPF_SRC(insn->code) == BPF_K && insn->imm == 0 &&
++	    (opcode == BPF_JEQ || opcode == BPF_JNE)) {
++		a13_ring_refine(this_branch, opcode == BPF_JNE);
++		a13_ring_refine(other_branch, opcode == BPF_JEQ);
++		return 0;
+ 	}
+ 
+ 	/* detect if R == 0 where R is returned from bpf_map_lookup_elem() */
+@@ -4099,6 +4250,89 @@
+ 	return env->analyzer_ops->insn_hook(env, insn_idx, prev_insn_idx);
+ }
+ 
++/* Check every instruction while a reservation is live. In particular,
++ * the old verifier's privileged mode, ALU operations, stack spilling and
++ * implicit packet-load exits must never lose or expose the reference.
++ */
++static int a13_ring_guard(struct bpf_verifier_env *env, struct bpf_insn *in)
++{
++	struct bpf_reg_state *r = cur_regs(env);
++	unsigned int n = a13_ring_aliases(r), i;
++	u8 cls = BPF_CLASS(in->code), op = BPF_OP(in->code);
++	bool src, dst;
++
++	if (!n)
++		return 0;
++	if (in->src_reg >= MAX_BPF_REG || in->dst_reg >= MAX_BPF_REG)
++		return -EINVAL;
++	src = a13_ring_reg(&r[in->src_reg]);
++	dst = a13_ring_reg(&r[in->dst_reg]);
++	switch (cls) {
++	case BPF_ALU:
++	case BPF_ALU64:
++		if (op == BPF_MOV && cls == BPF_ALU64 && BPF_SRC(in->code) == BPF_X && src) {
++			if (in->src_reg == in->dst_reg)
++				return -EACCES;
++			return 0;
++		}
++		/* Overwriting an alias is only allowed by MOV when one remains. */
++		if (dst && (op != BPF_MOV || n < 2))
++			return -EACCES;
++		if (BPF_SRC(in->code) == BPF_X && src)
++			return -EACCES;
++		return 0;
++	case BPF_LDX:
++		if (BPF_MODE(in->code) != BPF_MEM || (dst && n < 2) ||
++		    (src && r[in->src_reg].type != A13_RING_PTR))
++			return -EACCES;
++		return 0;
++	case BPF_STX:
++		if (src || (dst && (BPF_MODE(in->code) != BPF_MEM ||
++		    r[in->dst_reg].type != A13_RING_PTR)))
++			return -EACCES;
++		return 0;
++	case BPF_ST:
++		return dst && r[in->dst_reg].type != A13_RING_PTR ? -EACCES : 0;
++	case BPF_JMP:
++		if (op == BPF_EXIT)
++			return -EACCES;
++		if (op == BPF_JA)
++			return 0;
++		if (op == BPF_CALL) {
++			if (in->imm == BPF_FUNC_ringbuf_submit || in->imm == BPF_FUNC_ringbuf_discard)
++				return 0;
++			/* Only argument-free scalar getters may run with a reference. */
++			if (in->imm != BPF_FUNC_ktime_get_ns &&
++			    in->imm != BPF_FUNC_ktime_get_boot_ns &&
++			    in->imm != BPF_FUNC_get_current_pid_tgid &&
++			    in->imm != BPF_FUNC_get_current_uid_gid &&
++			    in->imm != BPF_FUNC_get_smp_processor_id)
++				return -EACCES;
++			for (i = 1; i <= 5; i++)
++				if (a13_ring_reg(&r[i]))
++					return -EACCES;
++			for (i = 6; i <= 9; i++)
++				if (a13_ring_reg(&r[i]))
++					return 0;
++			return -EACCES;
++		}
++		if (BPF_SRC(in->code) == BPF_X && src)
++			return -EACCES;
++		if (dst && !(r[in->dst_reg].type == A13_RING_OR_NULL &&
++		    BPF_SRC(in->code) == BPF_K && in->imm == 0 &&
++		    (op == BPF_JEQ || op == BPF_JNE)))
++			return -EACCES;
++		return 0;
++	case BPF_LD:
++		/* ABS/IND can terminate the BPF program implicitly. */
++		if (BPF_MODE(in->code) != BPF_IMM || (dst && n < 2))
++			return -EACCES;
++		return 0;
++	default:
++		return -EACCES;
++	}
++}
++
+ static int do_check(struct bpf_verifier_env *env)
+ {
+ 	struct bpf_verifier_state *state;
+@@ -4107,6 +4341,14 @@
+ 	int insn_cnt = env->prog->len;
+ 	int insn_processed = 0;
+ 	bool do_print_state = false;
++	bool a13_ref_program = false;
++	int i;
++
++	/* Do not let legacy state pruning elide reference lifetime checks. */
++	for (i = 0; i < insn_cnt; i++)
++		if (insns[i].code == (BPF_JMP | BPF_CALL) &&
++		    a13_ring_ref_helper(insns[i].imm))
++			a13_ref_program = true;
+ 
+ 	state = kzalloc(sizeof(struct bpf_verifier_state), GFP_KERNEL);
+ 	if (!state)
+@@ -4134,7 +4376,7 @@
+ 			return -E2BIG;
+ 		}
+ 
+-		err = is_state_visited(env, env->insn_idx);
++		err = a13_ref_program ? 0 : is_state_visited(env, env->insn_idx);
+ 		if (err < 0)
+ 			return err;
+ 		if (err == 1) {
+@@ -4176,6 +4418,11 @@
+ 			return err;
+ 
+ 		regs = cur_regs(env);
++		err = a13_ring_guard(env, insn);
++		if (err) {
++			verbose("A13 ring buffer: unsupported reference operation at %d\n", env->insn_idx);
++			return err;
++		}
+ 		env->insn_aux_data[env->insn_idx].seen = true;
+ 		if (class == BPF_ALU || class == BPF_ALU64) {
+ 			err = check_alu_op(env, insn);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -483,6 +483,14 @@
+ 		return &bpf_ktime_get_ns_proto;
+ 	case BPF_FUNC_ktime_get_boot_ns:
+ 		return &bpf_ktime_get_boot_ns_proto;
++	case BPF_FUNC_ringbuf_output:
++		return &bpf_ringbuf_output_proto;
++	case BPF_FUNC_ringbuf_reserve:
++		return &bpf_ringbuf_reserve_proto;
++	case BPF_FUNC_ringbuf_submit:
++		return &bpf_ringbuf_submit_proto;
++	case BPF_FUNC_ringbuf_discard:
++		return &bpf_ringbuf_discard_proto;
+ 	case BPF_FUNC_tail_call:
+ 		return &bpf_tail_call_proto;
+ 	case BPF_FUNC_get_current_pid_tgid:
+diff --git a/net/core/filter.c b/net/core/filter.c
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3189,6 +3189,16 @@
+ 		return &bpf_ktime_get_ns_proto;
+ 	case BPF_FUNC_ktime_get_boot_ns:
+ 		return &bpf_ktime_get_boot_ns_proto;
++#ifdef CONFIG_BPF_SYSCALL
++	case BPF_FUNC_ringbuf_output:
++		return &bpf_ringbuf_output_proto;
++	case BPF_FUNC_ringbuf_reserve:
++		return &bpf_ringbuf_reserve_proto;
++	case BPF_FUNC_ringbuf_submit:
++		return &bpf_ringbuf_submit_proto;
++	case BPF_FUNC_ringbuf_discard:
++		return &bpf_ringbuf_discard_proto;
++#endif
+ 	case BPF_FUNC_trace_printk:
+ 		if (capable(CAP_SYS_ADMIN))
+ 			return bpf_get_trace_printk_proto();
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -113,6 +113,9 @@
+ 	BPF_MAP_TYPE_DEVMAP,
+ 	BPF_MAP_TYPE_SOCKMAP,
+ };
++
++/* Extension map ID; keep the legacy enum bpf_map_type definition. */
++#define BPF_MAP_TYPE_RINGBUF 27
+ 
+ enum bpf_prog_type {
+ 	BPF_PROG_TYPE_UNSPEC,
+@@ -722,6 +725,22 @@
+ };
+ #undef __BPF_ENUM_FN
+ 
++/* Explicit extension IDs outside the legacy bpf_func_id enum.
++ * The legacy __BPF_FUNC_MAX_ID remains unchanged. Kernel verifier dispatch
++ * explicitly accepts only implemented extension IDs; reserved IDs are not
++ * callable. This keeps existing exported type declarations intact.
++ */
++#define BPF_FUNC_ringbuf_output 130
++#define BPF_FUNC_ringbuf_reserve 131
++#define BPF_FUNC_ringbuf_submit 132
++#define BPF_FUNC_ringbuf_discard 133
++#define BPF_FUNC_ringbuf_query 134
++#define BPF_RB_NO_WAKEUP (1ULL << 0)
++#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
++#define BPF_RINGBUF_BUSY_BIT (1U << 31)
++#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
++#define BPF_RINGBUF_HDR_SZ 8
++
+ /* All flags used by eBPF helper functions, placed here. */
+ 
+ /* BPF_FUNC_skb_store_bytes flags. */

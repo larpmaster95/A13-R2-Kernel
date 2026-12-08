@@ -6,7 +6,9 @@ p=argparse.ArgumentParser();p.add_argument('--kernel',type=Path,required=True);p
 root=Path(__file__).resolve().parents[1]; k=a.kernel.resolve(); a.results.mkdir(parents=True,exist_ok=True)
 m=json.loads((root/'compatibility/cgroup-query-manifest.json').read_text());patch=root/'compatibility/cgroup-query.patch'
 def check(which):
-    bad=[n for n,v in m.items() if hashlib.sha256((k/n).read_bytes()).hexdigest()!=v[which]]
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    bad=[n for n,v in m.items() if digest(k/n)!=v[which]]
     if bad: raise SystemExit(f'Query {which} source mismatch: {bad}')
 check('before');env={x:y for x,y in os.environ.items() if not x.startswith('GIT_')};env['GIT_CEILING_DIRECTORIES']=str(k.parent)
 for options in (['--check'],[]):subprocess.run(['git','apply','--whitespace=error',*options,str(patch)],cwd=k,env=env,check=True)

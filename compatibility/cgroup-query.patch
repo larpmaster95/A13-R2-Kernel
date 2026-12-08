@@ -101,22 +101,62 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #endif
  	case BPF_PROG_TEST_RUN:
  		err = bpf_prog_test_run(&attr, uattr);
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -56,6 +56,8 @@
- #include <linux/file.h>
- #include <linux/psi.h>
- #include <net/sock.h>
-+#include <linux/bpf.h>
-+#include <linux/filter.h>
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -93,6 +93,20 @@
+ 	BPF_PROG_GET_FD_BY_ID,
+ 	BPF_MAP_GET_FD_BY_ID,
+ 	BPF_OBJ_GET_INFO_BY_FD,
++};
++
++/* A13 extension: upstream BPF_PROG_QUERY wire command (Linux 4.15).
++ * Keep the original enum and union bpf_attr unchanged for vendor genksyms.
++ */
++#define BPF_PROG_QUERY 16
++#define BPF_F_QUERY_EFFECTIVE (1U << 0)
++struct a13_bpf_query_attr {
++	__u32 target_fd;
++	__u32 attach_type;
++	__u32 query_flags;
++	__u32 attach_flags;
++	__aligned_u64 prog_ids;
++	__u32 prog_cnt;
+ };
  
- #define CREATE_TRACE_POINTS
- #include <trace/events/cgroup.h>
-@@ -5986,4 +5988,64 @@
- 	mutex_unlock(&cgroup_mutex);
- 	return ret;
- }
+ enum bpf_map_type {
+diff --git a/kernel/bpf/Makefile b/kernel/bpf/Makefile
+--- a/kernel/bpf/Makefile
++++ b/kernel/bpf/Makefile
+@@ -13,4 +13,4 @@
+ ifeq ($(CONFIG_PERF_EVENTS),y)
+ obj-$(CONFIG_BPF_SYSCALL) += stackmap.o
+ endif
+-obj-$(CONFIG_CGROUP_BPF) += cgroup.o
++obj-$(CONFIG_CGROUP_BPF) += cgroup.o a13_cgroup_query.o
+diff --git a/kernel/bpf/a13_cgroup_query.c b/kernel/bpf/a13_cgroup_query.c
+new file mode 100644
+--- /dev/null
++++ b/kernel/bpf/a13_cgroup_query.c
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-2.0
++/* A13 cgroup query compatibility. Keep new type dependencies out of
++ * kernel/cgroup/cgroup.c so existing export type fingerprints are unchanged.
++ */
++#include <linux/kernel.h>
++#include <linux/cgroup.h>
++#include <linux/bpf.h>
++#include <linux/bpf-cgroup.h>
++#include <linux/filter.h>
++#include <linux/slab.h>
++#include <linux/mutex.h>
++#include <linux/rcupdate.h>
++
++/* Same master lock used by the existing attach/detach wrappers.
++ * Declared in kernel/cgroup/cgroup-internal.h, defined in cgroup.c.
++ */
++extern struct mutex cgroup_mutex;
++
 +/* Read-only snapshot; caller owns the allocated ID vector. No attachment changes. */
 +int a13_cgroup_query_snapshot(struct cgroup *cgrp,
 +			      const struct a13_bpf_query_attr *query,
@@ -177,28 +217,3 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 +	mutex_unlock(&cgroup_mutex);
 +	return ret;
 +}
- #endif /* CONFIG_CGROUP_BPF */
-diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
---- a/tools/include/uapi/linux/bpf.h
-+++ b/tools/include/uapi/linux/bpf.h
-@@ -93,6 +93,20 @@
- 	BPF_PROG_GET_FD_BY_ID,
- 	BPF_MAP_GET_FD_BY_ID,
- 	BPF_OBJ_GET_INFO_BY_FD,
-+};
-+
-+/* A13 extension: upstream BPF_PROG_QUERY wire command (Linux 4.15).
-+ * Keep the original enum and union bpf_attr unchanged for vendor genksyms.
-+ */
-+#define BPF_PROG_QUERY 16
-+#define BPF_F_QUERY_EFFECTIVE (1U << 0)
-+struct a13_bpf_query_attr {
-+	__u32 target_fd;
-+	__u32 attach_type;
-+	__u32 query_flags;
-+	__u32 attach_flags;
-+	__aligned_u64 prog_ids;
-+	__u32 prog_cnt;
- };
- 
- enum bpf_map_type {

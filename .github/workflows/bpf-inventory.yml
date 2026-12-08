@@ -1,0 +1,32 @@
+name: A13 v0.7 eBPF source inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain exact Samsung source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input work/kernel results
+          gh release download samsung-source --repo "$GITHUB_REPOSITORY" --pattern SM-A136B_14_Opensource.zip --dir input
+          echo '131d4172f6bbefff682003d40567afa964e58ddf1667fec40373d365eacbbea6  input/SM-A136B_14_Opensource.zip' | sha256sum -c -
+          unzip -p input/SM-A136B_14_Opensource.zip Kernel.tar.gz | tar -xzf - -C work/kernel
+          test -f work/kernel/arch/arm64/configs/a13x_defconfig
+      - name: Inventory BPF capabilities and source
+        run: |
+          python3 scripts/bpf-capability-audit.py work/kernel results/bpf-capabilities.json
+          python3 scripts/next-audit.py source --kernel work/kernel --output results
+          grep -E 'BPF|CGROUP|NET_CLS_ACT|NET_SCH_INGRESS' reference/stock.config > results/stock-bpf-config.txt
+          head -n 6 work/kernel/Makefile > results/kernel-version.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: A13-v07-BPF-source-review
+          path: results/
+          if-no-files-found: warn

@@ -1,0 +1,69 @@
+name: A13 v0.7 unified BPF candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+      - name: Obtain exact Samsung source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input
+          gh release download samsung-source --repo "$GITHUB_REPOSITORY" --pattern SM-A136B_14_Opensource.zip --dir input
+          echo '131d4172f6bbefff682003d40567afa964e58ddf1667fec40373d365eacbbea6  input/SM-A136B_14_Opensource.zip' | sha256sum -c -
+      - name: Integrate BPF sources and compile
+        run: bash scripts/build-v07.sh input/SM-A136B_14_Opensource.zip
+      - name: Export offline candidate only after gates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('final-erofs-config.json','erofs-export-regression.json'):
+              assert json.loads((Path('results')/name).read_text())['static_gate_passed'] is True
+          assert json.loads(Path('results/v07-import.json').read_text())['status']=='applied_static_gate_passed'
+          PY
+          sha256sum -c results/image-hashes.txt
+          mkdir -p offline-review
+          cp work/out/arch/arm64/boot/Image work/out/arch/arm64/boot/Image.gz offline-review/
+          cp results/v07-applied.patch results/v07-import.json results/final-config.txt results/Module.symvers results/abi-summary.json results/erofs-export-regression.json offline-review/
+          echo 'Offline review only: no boot image, no device validation, no compatible Android 15 loader yet.' > offline-review/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: A13-v07-offline-candidate
+          path: offline-review/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: A13-v07-integration-results
+          path: results/
+          if-no-files-found: warn
+  loader-source:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare experimental Android 15 loader source
+        run: |
+          set -euo pipefail
+          mkdir -p loader-review/input
+          curl --fail --location --retry 3 'https://android.googlesource.com/platform/packages/modules/Connectivity/+/refs/tags/android-15.0.0_r1/netbpfload/NetBpfLoad.cpp?format=TEXT' | base64 --decode > loader-review/input/NetBpfLoad.cpp
+          sha256sum loader-review/input/NetBpfLoad.cpp > loader-review/input/SHA256SUMS
+          python3 scripts/prepare-loader-v07.py loader-review/input/NetBpfLoad.cpp loader-review/output
+          cp compatibility/README.md loader-review/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: A13-v07-loader-source-review
+          path: loader-review/
+          if-no-files-found: warn

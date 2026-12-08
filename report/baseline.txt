@@ -1,0 +1,80 @@
+=== Kernel ===
+Linux localhost 4.14.186-28583815 #1 SMP PREEMPT Mon Dec 7 09:32:35 UTC 2026 armv8l Toybox
+SM-A136B
+34
+31
+arm64-v8a,armeabi-v7a,armeabi
+reboot,_(uid:_0_pid:_7638_processname:_app_process)
+reboot,_(uid:_0_pid:_7638_processname:_app_process)
+Enforcing
+=== BPF ===
+
+stopped
+
+CONFIG_CGROUPS=y
+CONFIG_BLK_CGROUP=y
+# CONFIG_DEBUG_BLK_CGROUP is not set
+CONFIG_CGROUP_WRITEBACK=y
+CONFIG_CGROUP_SCHED=y
+# CONFIG_CGROUP_PIDS is not set
+# CONFIG_CGROUP_RDMA is not set
+CONFIG_CGROUP_FREEZER=y
+# CONFIG_CGROUP_DEVICE is not set
+CONFIG_CGROUP_CPUACCT=y
+# CONFIG_CGROUP_PERF is not set
+CONFIG_CGROUP_BPF=y
+# CONFIG_CGROUP_DEBUG is not set
+CONFIG_SOCK_CGROUP_DATA=y
+CONFIG_BPF=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT_ALWAYS_ON=y
+CONFIG_NETFILTER_XT_MATCH_BPF=y
+# CONFIG_NETFILTER_XT_MATCH_CGROUP is not set
+CONFIG_NET_SCH_INGRESS=y
+# CONFIG_NET_CLS_CGROUP is not set
+CONFIG_NET_CLS_BPF=y
+CONFIG_NET_CLS_ACT=y
+# CONFIG_NET_ACT_BPF is not set
+# CONFIG_CGROUP_NET_PRIO is not set
+# CONFIG_CGROUP_NET_CLASSID is not set
+CONFIG_BPF_JIT=y
+# CONFIG_BPF_STREAM_PARSER is not set
+CONFIG_HAVE_EBPF_JIT=y
+# CONFIG_NO_BPF_FORWARDING is not set
+CONFIG_BPF_EVENTS=y
+# CONFIG_TEST_BPF is not set
+drwxrwxrwt 9 root root 0 2026-12-08 00:55 /sys/fs/bpf
+none /dev/blkio cgroup rw,nosuid,nodev,noexec,relatime,blkio 0 0
+none /sys/fs/cgroup cgroup2 rw,nosuid,nodev,noexec,relatime 0 0
+none /dev/cpuctl cgroup rw,nosuid,nodev,noexec,relatime,cpu 0 0
+none /dev/cpuset cgroup rw,nosuid,nodev,noexec,relatime,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent 0 0
+none /dev/memcg cgroup rw,nosuid,nodev,noexec,relatime,memory 0 0
+none /dev/stune cgroup rw,nosuid,nodev,noexec,relatime,schedtune 0 0
+none /dev/freezer cgroup rw,relatime,freezer 0 0
+bpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime 0 0
+/dev/block/dm-5 /system/etc/bpf/fuseMedia.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/gpuMem.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/gpuWork.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/mnxbNetd.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/semSmartHS.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/semUidBPF.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/timeInState.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdFs.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdPkt.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdScClose.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdScExecve.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdScMount.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdScOpen.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/bpf/ztdSk.o erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/cgroups.json erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/init/bpfloader.rc erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/task_profiles/cgroups_28.json erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/task_profiles/cgroups_29.json erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/etc/task_profiles/cgroups_30.json erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib/libbpf_bcc.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib/libbpf_minimal.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib/libcgrouprc.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib64/libbpf_android.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib64/libbpf_bcc.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib64/libbpf_minimal.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-5 /system/lib64/libcgrouprc.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0

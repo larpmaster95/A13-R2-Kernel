@@ -1,0 +1,13 @@
+A13 eBPF capability probe v1 (anonymous objects only)
+hash: ERRNO=13
+array: ERRNO=13
+percpu_array: ERRNO=13
+lru_hash: ERRNO=13
+ringbuf: ERRNO=13
+mmapable_array: ERRNO=13
+socket_filter: ERRNO=13
+sched_cls: ERRNO=13
+cgroup_skb: ERRNO=13
+ktime_get_boot_ns/socket_filter: ERRNO=13
+jmp32/socket_filter: ERRNO=13
+Done. EPERM/EACCES may indicate permissions, not absent support. No programs attached.

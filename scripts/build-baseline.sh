@@ -57,6 +57,11 @@ printf '.text\n.inst 0xd503201f\n' | "$cc" "${probe_flags[@]}" -x assembler -c -
 grep -q AArch64 "$results/asm-probe-elf.txt"
 export ARCH=arm64 ANDROID_MAJOR_VERSION=r
 args=( LOCALVERSION=-28583815 -C "$work/kernel" O="$work/out" ARCH=arm64 CC="$cc" CROSS_COMPILE="$prefix" CLANG_TRIPLE=aarch64-linux-gnu- GCC_TOOLCHAIN_DIR="$shim/" GCC_TOOLCHAIN=/usr KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y )
+# Optional explicitly reviewed source patch series, never enabled by default.
+if [[ "${A13_BPF_REVIEWED_SERIES:-0}" == 1 ]]; then
+  python3 "$root/scripts/apply-reviewed-series.py" "$work/kernel" "$root/patches/series.json" "$results/applied-bpf-series.json"
+fi
+python3 "$root/scripts/bpf-capability-audit.py" "$work/kernel" "$results/bpf-capabilities.json"
 # Inventory BPF implementation without altering source.
 python3 "$root/scripts/next-audit.py" source --kernel "$work/kernel" --output "$results"
 # Inspect source availability before Kconfig reconciliation. No certificate substitution.

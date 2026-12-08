@@ -1,0 +1,2 @@
+12-08 10:45:06.389 21890 21890 W libc    : Access denied finding property "bpf.progs_loaded"
+12-08 10:45:06.838   909   909 E audit   : type=1400 audit(1796723106.833:4567): avc:  denied  { getattr } for  pid=21906 comm="ls" path="/system/bin/bpfloader" dev="dm-5" ino=99512054 scontext=u:r:shell:s0 tcontext=u:object_r:bpfloader_exec:s0 tclass=file permissive=0 SEPF_SM-A136B_12_0001 audit_filtered

@@ -1,4 +1,4 @@
-name: A13 v0.7 targeted BPF compile
+name: A13 unified v0.8 kernel integration (compile only)
 on:
   workflow_dispatch:
 permissions:
@@ -12,7 +12,11 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev device-tree-compiler cpio rsync unzip curl git python3 zlib1g-dev gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/a13-toolchain
+          key: a13-clang-r383902-942afcb1
       - name: Obtain exact Samsung source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -25,6 +29,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: A13-v07-integration-results
+          name: A13-v08-reference-results
           path: results/
           if-no-files-found: warn
+      - name: Collect compile-only kernel binaries
+        if: success()
+        run: |
+          set -euo pipefail
+          test -f results/COMPLETE.txt
+          mkdir -p kernel-offline
+          cp work/out/arch/arm64/boot/Image work/out/arch/arm64/boot/Image.gz kernel-offline/
+          cp results/COMPLETE.txt results/v07-import.json results/erofs-export-regression.json results/cgroup-query.json results/android15-prerequisites.json results/image-hashes.txt results/kernelrelease.txt results/final-config.txt kernel-offline/
+          (cd kernel-offline && sha256sum Image Image.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: A13-v08-reference-kernel-OFFLINE-NOT-FLASHABLE
+          path: kernel-offline/
+          compression-level: 0
+          if-no-files-found: error

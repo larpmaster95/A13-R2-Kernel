@@ -1,0 +1,3506 @@
+{
+  "objects": [
+    {
+      "path": "system/system/etc/bpf/bpfMemEvents.o",
+      "sha256": "e062294158a5e47a14836948a03b4713cfea863c8a12ff6dd9338ca731f86773",
+      "sections": [
+        {
+          "section": "tracepoint/oom/mark_victim/ams",
+          "helper_ids": [
+            5,
+            45,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/vmscan/mm_vmscan_direct_reclaim_begin/lmkd",
+          "helper_ids": [
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/vmscan/mm_vmscan_direct_reclaim_end/lmkd",
+          "helper_ids": [
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/vmscan/mm_vmscan_kswapd_wake/lmkd",
+          "helper_ids": [
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/vmscan/mm_vmscan_kswapd_sleep/lmkd",
+          "helper_ids": [
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 240
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/cloBpf.o",
+      "sha256": "2e81d61aa8324a989863cace71a841f0476c5c358af6de10cd1a6150424913e5",
+      "sections": [
+        {
+          "section": "schedcls/ingress/CloIngress",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/CloEgress",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            9,
+            11,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 1080
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/fuseMedia.o",
+      "sha256": "9341b0e052094517200baee87cd494c247162b2f2dbbf31c7dc48682d904db27",
+      "sections": [
+        {
+          "section": "fuse/media",
+          "helper_ids": [
+            6,
+            15
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/gpuMem.o",
+      "sha256": "a6d5c312fc4d2048c1dab85691d33fc944e5730676759dbc5627a69b91432142",
+      "sections": [
+        {
+          "section": "tracepoint/gpu_mem/gpu_mem_total",
+          "helper_ids": [
+            1,
+            2,
+            3
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 120
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 3603
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/gpuWork.o",
+      "sha256": "c892f3dd4707d50cca87271742012318f504eb231aa4d2c6102174b089255ae7",
+      "sections": [
+        {
+          "section": "tracepoint/power/gpu_work_period",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 240
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/mnxbNetd.o",
+      "sha256": "e7426f253ea176a944012d8c8833cd29caa90b23f5cfe6f665b35ef1c3047294",
+      "sections": [
+        {
+          "section": "schedcls/ingress/mnxb_ether",
+          "helper_ids": [
+            1,
+            2,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/mnxb_ether",
+          "helper_ids": [
+            1,
+            2,
+            9,
+            11,
+            26,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/netlog.o",
+      "sha256": "7dec203ed2d9e61dc28eff1cda5f504e9c5f6173342e8aeeedea88945a00f660",
+      "sections": [
+        {
+          "section": "skfilter/insecureports/xtbpf",
+          "helper_ids": [
+            1,
+            26,
+            47,
+            125,
+            130
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/abnormalpackets/xtbpf",
+          "helper_ids": [
+            1,
+            26,
+            47,
+            125,
+            130
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/localnwpackets/xtbpf",
+          "helper_ids": [
+            1,
+            26,
+            47,
+            125,
+            130
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/semSmartHS.o",
+      "sha256": "fdbcb8e838713b970486ce6a6bcede1715eba4553f095ed20ed274bffd818b51",
+      "sections": [
+        {
+          "section": ".text",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress/mbb_swlan",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/mbb_swlan",
+          "helper_ids": [
+            1,
+            2,
+            5
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/mbb_prio_swlan",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress/mbb_prio_swlan",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress/mbb_legacy_swlan",
+          "helper_ids": [
+            1,
+            2,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 2
+        },
+        {
+          "section": "schedcls/egress/mbb_legacy_swlan",
+          "helper_ids": [
+            1,
+            2,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 2
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 1200
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/semUidBPF.o",
+      "sha256": "45a196f5145ecd3d71cdd476a842daed4ba5bd5ab8567d24003c90b49938b105",
+      "sections": [
+        {
+          "section": "schedcls/ingress/ape_ether",
+          "helper_ids": [
+            1,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/ape_ether",
+          "helper_ids": [
+            1,
+            2,
+            26,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/qbox/xtbpf",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/mobilefw/xtbpf",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/wlanfw/xtbpf",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress/tsm_ether",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            26
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/tsm_ether",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            26,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 840
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/tcpAccECN.o",
+      "sha256": "90944a9b381ad30411e187f3efa014d2ef1c9f7741617459b53105e81394f20d",
+      "sections": [
+        {
+          "section": "schedcls/ingress/l4s_accecn",
+          "helper_ids": [
+            1,
+            2,
+            3
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/l4s_accecn",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 120
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/timeInState.o",
+      "sha256": "2cb3737e5a9585c11b22804aac01f66f5d1a16f36f8f39cea858c657b6bbd123",
+      "sections": [
+        {
+          "section": "tracepoint/sched/sched_switch",
+          "helper_ids": [
+            1,
+            2,
+            5,
+            8,
+            14,
+            15
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/power/cpu_frequency",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/sched/sched_process_free",
+          "helper_ids": [
+            1,
+            3
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 1800
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        },
+        {
+          "name": ".BTF",
+          "bytes": 11725
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/tosMarker.o",
+      "sha256": "6f71138621a8110667c82c7e9264e21eb468d2f19e161c57a288bc5783366575",
+      "sections": [
+        {
+          "section": "schedcls/egress/set_tos_mobile",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/classify_ack_icmp",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/classify_uid",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 120
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdFs.o",
+      "sha256": "606c25936c171503a0575651d0f587b0bb297ecd40d54168742fd7b04d915bcf",
+      "sections": [
+        {
+          "section": "tracepoint/f2fs/f2fs_iget",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_iget_exit",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_readdir",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_readpage",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_readpages",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_unlink_enter",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_unlink_exit",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_writepage",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_writepages",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_dataread_start",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_dataread_end",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_datawrite_start",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/f2fs/f2fs_datawrite_end",
+          "helper_ids": [
+            1,
+            14,
+            15,
+            16,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdPkt.o",
+      "sha256": "aeb176b752744fef108ed8a674f3a170cddfda065f010af436e49ff526d37a3b",
+      "sections": [
+        {
+          "section": "schedcls/ingress/tls_pkt",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            26,
+            47,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress/tls_pkt",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            26,
+            47,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdPrivEscal.o",
+      "sha256": "619584b4571a02f9c72d03fa11bb038b92a5078ba5fffaa7127345ed41f2cd9d",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            112,
+            113,
+            114,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            112,
+            113,
+            114,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdProc.o",
+      "sha256": "d33c01796246b0c5eb0d8f7d669df1f33db1bc6c0ed95cbf33842470c1b5c649",
+      "sections": [
+        {
+          "section": "tracepoint/sched/sched_process_exec",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/sched/sched_process_exit",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            113,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/sched/sched_process_fork",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScChmod.o",
+      "sha256": "8d073a1a53cc298a86c61d6921b7cd34e6bb8cafd8df09bda9e3f4b3a8bb4b4c",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            2,
+            14,
+            15,
+            16,
+            114,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 360
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScChown.o",
+      "sha256": "f2fd72e25bab52f4538a05ac8ab13bc3f2345eae4a25274f18e015b740d4a930",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            2,
+            14,
+            15,
+            16,
+            114,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 360
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScClose.o",
+      "sha256": "10c7854dd243d806873142407ed24602b3c13360d9f448b60ad259b07d3691ba",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 360
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScExecve.o",
+      "sha256": "ef500fd99af629f48e7db8b13b20f7752704038b29d45d0bc1e7c4a14a49e961",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            112,
+            113,
+            114,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            113,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/sched/sched_process_exec",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            113,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/task/task_rename",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            14,
+            35,
+            113,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScMemfdCreate.o",
+      "sha256": "f3a234b0ba770f7e5d08442d24c039ca551372da964919248f8fea2434fdbb73",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            2,
+            14,
+            15,
+            16,
+            114,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 240
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScMount.o",
+      "sha256": "3dc74d53fa3a19940d33a24ec0785ef63f465e7f31245dad0f7eaf8faf503702",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            2,
+            14,
+            15,
+            16,
+            114,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 240
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScOpen.o",
+      "sha256": "0a00e644d9dad935c308bc4eed0c9d8b5b836cffbdb6f524898890f8d500281d",
+      "sections": [
+        {
+          "section": "tracepoint/raw_syscalls/sys_enter",
+          "helper_ids": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            114,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "tracepoint/raw_syscalls/sys_exit",
+          "helper_ids": [
+            1,
+            3,
+            14,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 360
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/ztdSk.o",
+      "sha256": "a864c2883d9adfc14ffe7d77c5d64f91c0f0eb7ba1983678389a239da4e02597",
+      "sections": [
+        {
+          "section": "tracepoint/sock/inet_sock_set_state",
+          "helper_ids": [
+            1,
+            2,
+            8,
+            35,
+            113,
+            115,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "path": "system/system/etc/bpf/uprobestats/BitmapAllocation.o",
+      "sha256": "b09c64733ffdac550895ef64baad1b06cdfcb409dd3b6e6b8ed52e1b1fd1b8e3",
+      "sections": [
+        {
+          "section": "uprobe/bitmap_constructor_heap",
+          "helper_ids": [
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 120
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 4
+        },
+        {
+          "name": ".BTF",
+          "bytes": 3232
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/offload.o",
+      "sha256": "ba432f41e3ed0f0238b65e8490b7a8cfe0faffd1143867b750e48e058dd6fce0",
+      "sections": [
+        {
+          "section": "schedcls/tether_downstream6_ether",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_ether",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream6_rawip$4_14",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_rawip$4_14",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream6_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$5_4",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$5_4",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_downstream_ether",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_downstream_rawip",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_upstream_ether",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_upstream_rawip",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 1080
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/offload@mainline.o",
+      "sha256": "248d177bcd1047d7171350cdd40494e3a1ed45dbf1539f39b6aedd4436fa7ea8",
+      "sections": [
+        {
+          "section": "schedcls/tether_downstream6_ether",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_ether",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream6_rawip$4_14",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_rawip$4_14",
+          "helper_ids": [
+            1,
+            23,
+            39,
+            40,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream6_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream6_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$5_8",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            43,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$opt",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            40,
+            125
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$5_4",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$5_4",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39,
+            43
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$4_14",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            11,
+            23,
+            39
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_rawip$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_downstream4_ether$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/tether_upstream4_ether$stub",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_downstream_ether",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_downstream_rawip",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_upstream_ether",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "xdp/tether_upstream_rawip",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 1080
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 22903
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/test.o",
+      "sha256": "3afd8b3aae6f08ba02694db5e31f6c5f6e335fc0872d153f5caa0198066c6eae",
+      "sections": [
+        {
+          "section": "skfilter/match",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/test@mainline.o",
+      "sha256": "5505a55144b3b56caf8dc2429b4f2dc7154ea1f66aec7fc06f639bfa272b7e50",
+      "sections": [
+        {
+          "section": "skfilter/match",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 480
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 5791
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/net_shared/clatd.o",
+      "sha256": "524c5fddf71a2d5b0b438f6b4539386c5a1a17ac1681f6df0acbddeeb6d869ca",
+      "sections": [
+        {
+          "section": "schedcls/ingress6/clat_ether$4_14",
+          "helper_ids": [
+            1,
+            23,
+            31,
+            39,
+            40,
+            50
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress6/clat_ether$4_9",
+          "helper_ids": [
+            1,
+            23,
+            31,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress6/clat_rawip$4_14",
+          "helper_ids": [
+            1,
+            23,
+            31,
+            39,
+            40,
+            50
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/ingress6/clat_rawip$4_9",
+          "helper_ids": [
+            1,
+            23,
+            31,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedcls/egress4/clat_rawip",
+          "helper_ids": [
+            1,
+            23,
+            31,
+            39,
+            40
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 240
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 11401
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/net_shared/dscpPolicy.o",
+      "sha256": "c3d9aadffaadff82f02d2634019d7fea11e74c3e54bbe7c2596888641d3cd349",
+      "sections": [
+        {
+          "section": "schedcls/set_dscp_ether",
+          "helper_ids": [
+            1,
+            9,
+            10,
+            46
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 360
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 9232
+        }
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/netd_shared/netd.o",
+      "sha256": "57e57e81a32de00e1b62bbb1fd8bcefa73beb17db2b95d6904c03c9f1a3c1817",
+      "sections": [
+        {
+          "section": "cgroupskb/ingress/stats$trace",
+          "helper_ids": [
+            1,
+            2,
+            46,
+            47,
+            68,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupskb/ingress/stats$4_19",
+          "helper_ids": [
+            1,
+            2,
+            46,
+            47,
+            68
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupskb/ingress/stats$4_14",
+          "helper_ids": [
+            1,
+            2,
+            26,
+            46,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupskb/egress/stats$trace",
+          "helper_ids": [
+            1,
+            2,
+            46,
+            47,
+            68,
+            125,
+            131,
+            132
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupskb/egress/stats$4_19",
+          "helper_ids": [
+            1,
+            2,
+            46,
+            47,
+            68
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupskb/egress/stats$4_14",
+          "helper_ids": [
+            1,
+            2,
+            26,
+            46,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/egress/xtbpf",
+          "helper_ids": [
+            1,
+            2,
+            46,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/ingress/xtbpf",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "schedact/ingress/account",
+          "helper_ids": [
+            1,
+            2
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/allowlist/xtbpf",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "skfilter/denylist/xtbpf",
+          "helper_ids": [
+            1,
+            47
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupsock/inet_create",
+          "helper_ids": [
+            1,
+            15
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "cgroupsockrelease/inet_release",
+          "helper_ids": [
+            3,
+            46
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "bind4/inet4_bind",
+          "helper_ids": [
+            1
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "bind6/inet6_bind",
+          "helper_ids": [
+            1
+          ],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "connect4/inet4_connect",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "connect6/inet6_connect",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "recvmsg4/udp4_recvmsg",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "recvmsg6/udp6_recvmsg",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "sendmsg4/udp4_sendmsg",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "sendmsg6/udp6_sendmsg",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "getsockopt/prog",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        },
+        {
+          "section": "setsockopt/prog",
+          "helper_ids": [],
+          "jmp32_count": 0,
+          "pseudo_calls": 0
+        }
+      ],
+      "metadata_sections": [
+        {
+          "name": "maps",
+          "bytes": 2040
+        },
+        {
+          "name": "bpfloader_min_ver",
+          "bytes": 4
+        },
+        {
+          "name": "bpfloader_max_ver",
+          "bytes": 4
+        },
+        {
+          "name": "license",
+          "bytes": 11
+        },
+        {
+          "name": ".BTF",
+          "bytes": 19905
+        }
+      ]
+    }
+  ],
+  "loaders": [
+    {
+      "path": "system/system/lib64/libbpf_android.so",
+      "bytes": 52944,
+      "sha256": "93a49fcb4b71cc28c4a5bb08901a57faa2d7f14711e2c41b4554d3d79b3d1240",
+      "elf_class": 64,
+      "elf_machine": 183,
+      "relevant_strings": [
+        "bpf map name %s mismatch: desired/found: type:%d/%d key:%u/%d value:%u/%d entries:%u/%d flags:%u/%d",
+        "BpfLoader",
+        "unable to get kernel version",
+        "skipping map %s which requires kernel version 0x%x >= 0x%x",
+        "bpfGetFdMapId failed, ret: %d [%d]",
+        "Platform BpfLoader loading %s%s ELF object %s with license %s",
+        "skipping map %s which requires kernel version 0x%x < 0x%x"
+      ]
+    },
+    {
+      "path": "system/system/lib64/libbpf_minimal.so",
+      "bytes": 55672,
+      "sha256": "e1b69f3474767cc5f5337399cf18174b3a40f420fe65e8804c82e215924a947d",
+      "elf_class": 64,
+      "elf_machine": 183,
+      "relevant_strings": [
+        "bpf_map_create",
+        "bpf_map_update_elem",
+        "bpf_map_lookup_elem",
+        "bpf_map_lookup_elem_flags",
+        "bpf_map_lookup_and_delete_elem",
+        "bpf_map_lookup_and_delete_elem_flags",
+        "bpf_map_delete_elem",
+        "bpf_map_delete_elem_flags",
+        "bpf_map_get_next_key",
+        "bpf_map_freeze",
+        "bpf_map_delete_batch",
+        "bpf_map_lookup_batch",
+        "bpf_map_lookup_and_delete_batch",
+        "bpf_map_update_batch",
+        "bpf_map_get_next_id",
+        "bpf_map_get_fd_by_id_opts",
+        "bpf_map_get_fd_by_id",
+        "bpf_map_get_info_by_fd",
+        "bpf_prog_bind_map",
+        "Incorrect kernel version"
+      ]
+    },
+    {
+      "path": "system/system/lib/libbpf_minimal.so",
+      "bytes": 35744,
+      "sha256": "904cb9be5b985e7e0353c8ba77e2a99e0f2af9dc64349bf0a38d1f5a4f962d3b",
+      "elf_class": 32,
+      "elf_machine": 40,
+      "relevant_strings": [
+        "bpf_map_create",
+        "bpf_map_update_elem",
+        "bpf_map_lookup_elem",
+        "bpf_map_lookup_elem_flags",
+        "bpf_map_lookup_and_delete_elem",
+        "bpf_map_lookup_and_delete_elem_flags",
+        "bpf_map_delete_elem",
+        "bpf_map_delete_elem_flags",
+        "bpf_map_get_next_key",
+        "bpf_map_freeze",
+        "bpf_map_delete_batch",
+        "bpf_map_lookup_batch",
+        "bpf_map_lookup_and_delete_batch",
+        "bpf_map_update_batch",
+        "bpf_map_get_next_id",
+        "bpf_map_get_fd_by_id_opts",
+        "bpf_map_get_fd_by_id",
+        "bpf_map_get_info_by_fd",
+        "bpf_prog_bind_map",
+        "libbpf: ringbuf: map fd=%d is not BPF_MAP_TYPE_RINGBUF",
+        "bpf_map_batch_opts",
+        "libbpf: user ringbuf: map fd=%d is not BPF_MAP_TYPE_USER_RINGBUF",
+        "Incorrect kernel version",
+        "bpf_map_create_opts"
+      ]
+    },
+    {
+      "path": "system/system/etc/init/netbpfload.rc",
+      "bytes": 4765,
+      "sha256": "80e9238e7ed501a34bd461b43e854a626c115da4dee407188f9d9ee759b8a2a5",
+      "init_rc_relevant_lines": [
+        "# zygote-start is what officially starts netd (see //system/core/rootdir/init.rc)",
+        "# a tad earlier.  There's no benefit to that though, since on 4.9+ P+ devices netd",
+        "# will just block until bpfloader finishes and sets the bpf.progs_loaded property.",
+        "# It is important that we start bpfloader after:",
+        "#   - /sys/fs/bpf is already mounted,",
+        "#   - apex (incl. rollback) is initialized (so that in the future we can load bpf",
+        "# stuff) and we absolutely want to be before netd and the system boot slot is",
+        "on load_bpf_programs",
+        "    exec_start bpfloader",
+        "# Note: This will actually execute /apex/com.android.tethering/bin/netbpfload",
+        "# by virtue of 'service bpfloader' being overridden by the apex shipped .rc",
+        "service bpfloader /system/bin/false",
+        "    # netbpfload will do network bpf loading, then execute /system/bin/bpfloader",
+        "    #! capabilities CHOWN SYS_ADMIN NET_ADMIN",
+        "    # Set RLIMIT_MEMLOCK to 1GiB for bpfloader",
+        "    # Actually only 8MiB would be needed if bpfloader ran as its own uid.",
+        "    # However, while the rlimit is per-thread, the accounting is system wide.",
+        "    # memlock data before bpfloader even gets a chance to run, it would fail",
+        "    # if its memlock rlimit is only 8MiB - since there would be none left for it.",
+        "    # bpfloader succeeding is critical to system health, since a failure will",
+        "    # cause netd crashloop and thus system server crashloop... and the only",
+        "    # a crashloop because bpfloader would occasionally lose a boot time",
+        "    # Thus bpfloader's memlock has to be 8MB higher then the locked memory",
+        "    # Ideally, we'd simply grant bpfloader the IPC_LOCK capability and it",
+        "    # would simply ignore it's memlock rlimit... but it turns that this",
+        "    # capability is not even checked by the kernel's bpf system call.",
+        "    #! rlimit memlock 1073741824 1073741824",
+        "    oneshot",
+        "    # How to debug bootloops caused by 'bpfloader-failed'.",
+        "    # 2. comment out 'reboot_on_failure reboot,bpfloader-failed' below",
+        "    # 4. as the device is booting up capture bpfloader logs via:",
+        "    #    adb logcat -s 'bpfloader:*' 'LibBpfLoader:*' 'NetBpfLoad:*' 'NetBpfLoader:*'",
+        "    #   $ adb reboot; sleep 1; adb wait-for-device; adb root; sleep 1; adb wait-for-device; adb logcat -s 'bpfloader:*' 'LibBpfLoader:*' 'NetBpfLoad:*' 'NetBpfLoader:*'",
+        "    # 5. look through the logs from the kernel's bpf verifier that bpfloader dumps out,",
+        "    #    bpf verifier failure that caused bpfloader to terminate early with an error code.",
+        "    #    'invalid bpf_context access', etc.",
+        "    reboot_on_failure reboot,netbpfload-missing"
+      ]
+    },
+    {
+      "path": "system/system/etc/init/netd.rc",
+      "bytes": 1695,
+      "sha256": "b50586feadca694d4c5ceaea37b9b5add4516fc76f34df49f50086a0acb37c96",
+      "init_rc_relevant_lines": [
+        "service netd /system/bin/netd",
+        "    capabilities CHOWN DAC_OVERRIDE DAC_READ_SEARCH FOWNER IPC_LOCK KILL NET_ADMIN NET_BIND_SERVICE NET_RAW SETUID SETGID",
+        "    # b/121354779: netd itself is not updatable, but on startup it dlopen()s the resolver library",
+        "# clat vendor property to netd."
+      ]
+    },
+    {
+      "path": "system/system/bin/bpfloader",
+      "bytes": 61312,
+      "sha256": "37e529d1f9ceba9dc8c827e98ecca28bf2896621a7a8a08e20602740129cef66",
+      "elf_class": 64,
+      "elf_machine": 183,
+      "relevant_strings": [
+        "bpf map name %s mismatch: desired/found: type:%d/%d key:%u/%d value:%u/%d entries:%u/%d flags:%u/%d",
+        "BpfLoader",
+        "unable to get kernel version",
+        "skipping map %s which requires kernel version 0x%x >= 0x%x",
+        "bpfGetFdMapId failed, ret: %d [%d]",
+        "Platform BpfLoader loading %s%s ELF object %s with license %s",
+        "skipping map %s which requires kernel version 0x%x < 0x%x",
+        "/apex/com.android.tethering/bin/netbpfload"
+      ]
+    },
+    {
+      "path": "system/system/bin/netd",
+      "bytes": 927792,
+      "sha256": "d1018d846dab37b2c1b7e8139ffb261ed7d54e876266b03e66a98595597605fc",
+      "elf_class": 64,
+      "elf_machine": 183,
+      "relevant_strings": [
+        "/sys/fs/bpf/map_tcpAccECN_l4s_accecn_ce_map",
+        "ro.kernel.version",
+        "/sys/fs/bpf/map_semSmartHS_etsm_inter_packet_tx_stats_map",
+        "/sys/fs/bpf/map_semSmartHS_etsm_inter_packet_rx_stats_map",
+        "BpfMap::getFirstKey() failed",
+        "mBpfTosPolicyMap",
+        "TSM eBPF Maps",
+        "/sys/fs/bpf/map_semSmartHS_mbb_mac_data_map",
+        "/sys/fs/bpf/map_semUidBPF_tsm_inter_packet_rx_stats_map",
+        "ETSM eBPF Maps",
+        "/sys/fs/bpf/map_semUidBPF_oem_uid_owner_map",
+        "BpfMap::getNextKey() failed",
+        "BpfMap::writeValue() failed",
+        "mBpfTosPolicyMap print end with error: %s",
+        "/sys/fs/bpf/map_semUidBPF_tsm_traffic_stats_map",
+        "/sys/fs/bpf/map_semSmartHS_etsm_traffic_stats_map",
+        "BpfMap::readValue() failed",
+        "/sys/fs/bpf/map_semSmartHS_mbb_mac_gpause_map",
+        "/sys/fs/bpf/map_semUidBPF_tsm_inter_packet_tx_stats_map",
+        "/sys/fs/bpf/map_semSmartHS_mbb_mac_total_map",
+        "Samsung eBPF Maps",
+        "MBB eBPF Maps",
+        "Failed to open stable_secret. Assuming unsupported kernel version",
+        "/sys/fs/bpf/map_semSmartHS_mbb_mac_pause_map",
+        "/sys/fs/bpf/map_semUidBPF_ape_uid_dest_map",
+        "/sys/fs/bpf/map_semUidBPF_tsm_overall_traffic_time_map",
+        "BpfMap::deleteValue() failed",
+        "/sys/fs/bpf/map_semUidBPF_ape_uid_dest6_map",
+        "/sys/fs/bpf/map_tosMarker_tos_policy_mobile_map"
+      ]
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/bin/netbpfload",
+      "bytes": 102536,
+      "sha256": "bc1bc9e908d5fb73378aca19c307d90ca979bac3b9b4ec471d6bc2158a495d4c",
+      "elf_class": 64,
+      "elf_machine": 183,
+      "relevant_strings": [
+        "bpf map name %s mismatch: desired/found: type:%d/%d key:%u/%d value:%u/%d entries:%u/%d flags:%u/%d",
+        "bpf_create_map reusing map %s, ret: %d",
+        "cs[%d].name:%s requires bpfloader version [0x%05x,0x%05x)",
+        "Failed to set bpf.progs_loaded property to 1.",
+        "unable to get kernel version",
+        "NetBpfLoad v0.%u (%s) api:%d/%d kver:%07x (%s) uid:%d rc:%d%d",
+        "BpfLoader version 0x%05x processing ELF object %s with ver [0x%05x,0x%05x)",
+        "bpfloader_min_ver",
+        "Platform has *both* bpfloader & netbpfload init scripts.",
+        "Critical kernel bug - failure to write into index 1 of 2 element bpf map array.",
+        "/system/bin/bpfloader",
+        "/system/etc/init/bpfloader.rc",
+        "skipping map %s which requires kernel version 0x%x >= 0x%x",
+        "bpfGetFdMapId failed, ret: %d [%d]",
+        "skipping map %s which requires bpfloader min ver 0x%05x",
+        "bpf_create_map[%s] -> %d errno:%d",
+        "BpfLoader version 0x%05x ignoring ELF object %s with max ver 0x%05x",
+        "NetBpfLoad",
+        "unable to execute uprobestatsbpfload, transferring control to platform bpfloader.",
+        "bpf.progs_loaded",
+        "bpfloader_max_ver",
+        "Android V requires kernel 4.19.",
+        "bpf_create_map[%s] -> %d",
+        "/system/etc/init/netbpfload.rc",
+        "skipping map %s which requires bpfloader max ver 0x%05x",
+        "BpfLoader version 0x%05x ignoring ELF object %s with min ver 0x%05x",
+        "skipping map %s which requires kernel version 0x%x < 0x%x",
+        "Unable to find platform's bpfloader & netbpfload init scripts.",
+        "Unsupported kernel version (%07x)."
+      ]
+    },
+    {
+      "path": "system_ext/etc/init/netdiag.rc",
+      "bytes": 1258,
+      "sha256": "be10dc1560cb0731c174fb4342a0a5500f05d394042e9af99f4acd749deaf653",
+      "init_rc_relevant_lines": [
+        "service netdiag /system_ext/bin/netdiag",
+        "    capabilities NET_ADMIN NET_RAW",
+        "    socket netdiag stream 660 shell log",
+        "    stop netdiag"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/netdagent.rc",
+      "bytes": 719,
+      "sha256": "4e8d2e80a8e7ec10e5df311e19c211b803f967f887920de30dac94d51e8d969c",
+      "init_rc_relevant_lines": [
+        "service netdagent /vendor/bin/netdagent",
+        "    #socket netdagent stream 0660 root system",
+        "    capabilities NET_ADMIN NET_RAW"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/hw/factory_init.connectivity.common.rc",
+      "bytes": 1932,
+      "sha256": "37aebc88054ecdd316f647294d4870da386e28fdb3871e84ed16f6470c727c3f",
+      "init_rc_relevant_lines": []
+    },
+    {
+      "path": "vendor/etc/init/hw/factory_init.connectivity.rc",
+      "bytes": 522,
+      "sha256": "808a4bf37711d083b6febc17d9e0c7163844f00f5638b75fd7386b6fdab33999",
+      "init_rc_relevant_lines": [
+        "    oneshot"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/hw/init.connectivity.common.rc",
+      "bytes": 2027,
+      "sha256": "b71597f38d5c28dbf14af9dc47c168698aa57f178e5c619560dabad9efaf2016",
+      "init_rc_relevant_lines": [
+        "    capabilities WAKE_ALARM",
+        "#    disabled",
+        "#    oneshot"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/hw/init.connectivity.rc",
+      "bytes": 137,
+      "sha256": "cc0617b482eb856dee21c2632ce774e608cf8a06a8ed175193722c6ce02e462b",
+      "init_rc_relevant_lines": []
+    },
+    {
+      "path": "vendor/etc/init/hw/init_connectivity.rc",
+      "bytes": 1574,
+      "sha256": "572ee6244b1c6cfbb6dae092804175e2324d16cd6ba4ec6979d22e4fcb5de0f2",
+      "init_rc_relevant_lines": [
+        "    oneshot",
+        "    disabled",
+        "    disabled",
+        "    oneshot"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/hw/meta_init.connectivity.common.rc",
+      "bytes": 2371,
+      "sha256": "dd59816afd1bdb77d83b35b0b5e8e3df0f4787d60b0f5d3eeef19f5ca5af454b",
+      "init_rc_relevant_lines": [
+        "    oneshot"
+      ]
+    },
+    {
+      "path": "vendor/etc/init/hw/meta_init.connectivity.rc",
+      "bytes": 550,
+      "sha256": "1890d3d4d919cdf8f6d905ab997d2483688db84f20f616ff4f448341dea0d4b9",
+      "init_rc_relevant_lines": [
+        "    oneshot"
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "path": "system/system/build.prop",
+      "lines": [
+        "ro.system.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi",
+        "ro.system.product.cpu.abilist32=armeabi-v7a,armeabi",
+        "ro.system.product.cpu.abilist64=arm64-v8a",
+        "ro.system.build.fingerprint=samsung/a14xmxx/a14xm:15/AP3A.240905.015.A2/A146PXXUBEYF5:user/release-keys",
+        "ro.system.build.version.incremental=A146PXXUBEYF5",
+        "ro.system.build.version.release=15",
+        "ro.system.build.version.release_or_codename=15",
+        "ro.system.build.version.sdk=35",
+        "ro.build.version.incremental=A146PXXUBEYF5",
+        "ro.build.version.sdk=35",
+        "ro.build.version.preview_sdk=0",
+        "ro.build.version.preview_sdk_fingerprint=REL",
+        "ro.build.version.codename=REL",
+        "ro.build.version.all_codenames=REL",
+        "ro.build.version.known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream",
+        "ro.build.version.release=15",
+        "ro.build.version.release_or_codename=15",
+        "ro.build.version.release_or_preview_display=15",
+        "ro.build.version.security_patch=2025-05-01",
+        "ro.build.version.security_index=1",
+        "ro.build.version.base_os=",
+        "ro.build.version.min_supported_target_sdk=28",
+        "ro.build.version.trunk=15",
+        "ro.build.version.sem=3501",
+        "ro.build.version.sep=160000",
+        "ro.build.version.oneui=70000",
+        "ro.system.build.version.sehi=3501"
+      ]
+    },
+    {
+      "path": "odm/etc/build.prop",
+      "lines": [
+        "ro.odm.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi",
+        "ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi",
+        "ro.odm.product.cpu.abilist64=arm64-v8a",
+        "ro.odm.build.fingerprint=samsung/a14xmxx/a14xm:15/AP3A.240905.015.A2/A146PXXUBEYF5:user/release-keys",
+        "ro.odm.build.version.incremental=A146PXXUBEYF5",
+        "ro.odm.build.version.release=15",
+        "ro.odm.build.version.release_or_codename=15",
+        "ro.odm.build.version.sdk=35"
+      ]
+    },
+    {
+      "path": "product/etc/build.prop",
+      "lines": [
+        "ro.product.product.device=a14xm",
+        "ro.product.build.fingerprint=samsung/a14xmxx/a14xm:15/AP3A.240905.015.A2/A146PXXUBEYF5:user/release-keys",
+        "ro.product.build.version.incremental=A146PXXUBEYF5",
+        "ro.product.build.version.release=15",
+        "ro.product.build.version.release_or_codename=15",
+        "ro.product.build.version.sdk=35"
+      ]
+    },
+    {
+      "path": "system_ext/etc/build.prop",
+      "lines": [
+        "ro.system_ext.build.fingerprint=samsung/a14xmxx/a14xm:15/AP3A.240905.015.A2/A146PXXUBEYF5:user/release-keys",
+        "ro.system_ext.build.version.incremental=A146PXXUBEYF5",
+        "ro.system_ext.build.version.release=15",
+        "ro.system_ext.build.version.release_or_codename=15",
+        "ro.system_ext.build.version.sdk=35"
+      ]
+    },
+    {
+      "path": "vendor/build.prop",
+      "lines": [
+        "ro.vendor.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi",
+        "ro.vendor.product.cpu.abilist32=armeabi-v7a,armeabi",
+        "ro.vendor.product.cpu.abilist64=arm64-v8a",
+        "ro.vendor.build.fingerprint=samsung/a14xmxx/a14xm:15/AP3A.240905.015.A2/A146PXXUBEYF5:user/release-keys",
+        "ro.vendor.build.version.incremental=A146PXXUBEYF5",
+        "ro.vendor.build.version.release=15",
+        "ro.vendor.build.version.release_or_codename=15",
+        "ro.vendor.build.version.sdk=35",
+        "ro.product.first_api_level=33",
+        "ro.board.first_api_level=30",
+        "ro.vendor.build.version.trunk=15"
+      ]
+    }
+  ],
+  "apex": [
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex",
+      "payload_filesystem": "ext4"
+    }
+  ],
+  "selected_files": [
+    {
+      "path": "system/system/build.prop",
+      "bytes": 9454,
+      "kind": "property"
+    },
+    {
+      "path": "system/system/lib64/libbpf_android.so",
+      "bytes": 52944,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/lib64/libbpf_minimal.so",
+      "bytes": 55672,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/lib/libbpf_minimal.so",
+      "bytes": 35744,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/etc/init/netbpfload.rc",
+      "bytes": 4765,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/etc/init/netd.rc",
+      "bytes": 1695,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/etc/bpf/bpfMemEvents.o",
+      "bytes": 4448,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/cloBpf.o",
+      "bytes": 18296,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/fuseMedia.o",
+      "bytes": 2160,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/gpuMem.o",
+      "bytes": 5816,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/gpuWork.o",
+      "bytes": 3208,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/mnxbNetd.o",
+      "bytes": 6440,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/netlog.o",
+      "bytes": 4808,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/semSmartHS.o",
+      "bytes": 29744,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/semUidBPF.o",
+      "bytes": 14672,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/tcpAccECN.o",
+      "bytes": 4480,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/timeInState.o",
+      "bytes": 28632,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/tosMarker.o",
+      "bytes": 5768,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdFs.o",
+      "bytes": 26816,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdPkt.o",
+      "bytes": 16632,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdPrivEscal.o",
+      "bytes": 37744,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdProc.o",
+      "bytes": 32368,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScChmod.o",
+      "bytes": 5392,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScChown.o",
+      "bytes": 5504,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScClose.o",
+      "bytes": 3608,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScExecve.o",
+      "bytes": 43056,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScMemfdCreate.o",
+      "bytes": 4336,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScMount.o",
+      "bytes": 4584,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdScOpen.o",
+      "bytes": 4752,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/ztdSk.o",
+      "bytes": 13896,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/etc/bpf/uprobestats/BitmapAllocation.o",
+      "bytes": 5112,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/bin/bpfloader",
+      "bytes": 61312,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/bin/netd",
+      "bytes": 927792,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex",
+      "bytes": 11891305,
+      "kind": "apex"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/bin/netbpfload",
+      "bytes": 102536,
+      "kind": "loader"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/offload.o",
+      "bytes": 111016,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/offload@mainline.o",
+      "bytes": 119040,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/test.o",
+      "bytes": 3120,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/test@mainline.o",
+      "bytes": 8976,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/net_shared/clatd.o",
+      "bytes": 28064,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/net_shared/dscpPolicy.o",
+      "bytes": 16696,
+      "kind": "bpf"
+    },
+    {
+      "path": "system/system/apex/com.google.android.tethering_compressed.apex/etc/bpf/netd_shared/netd.o",
+      "bytes": 56520,
+      "kind": "bpf"
+    },
+    {
+      "path": "odm/etc/build.prop",
+      "bytes": 1120,
+      "kind": "property"
+    },
+    {
+      "path": "product/etc/build.prop",
+      "bytes": 4293,
+      "kind": "property"
+    },
+    {
+      "path": "system_ext/etc/build.prop",
+      "bytes": 971,
+      "kind": "property"
+    },
+    {
+      "path": "system_ext/etc/init/netdiag.rc",
+      "bytes": 1258,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/build.prop",
+      "bytes": 28920,
+      "kind": "property"
+    },
+    {
+      "path": "vendor/etc/init/netdagent.rc",
+      "bytes": 719,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/factory_init.connectivity.common.rc",
+      "bytes": 1932,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/factory_init.connectivity.rc",
+      "bytes": 522,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/init.connectivity.common.rc",
+      "bytes": 2027,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/init.connectivity.rc",
+      "bytes": 137,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/init_connectivity.rc",
+      "bytes": 1574,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/meta_init.connectivity.common.rc",
+      "bytes": 2371,
+      "kind": "loader"
+    },
+    {
+      "path": "vendor/etc/init/hw/meta_init.connectivity.rc",
+      "bytes": 550,
+      "kind": "loader"
+    }
+  ],
+  "partition_scan": [
+    {
+      "name": "system",
+      "bytes": 5061636096,
+      "filesystem": "erofs",
+      "status": "completed"
+    },
+    {
+      "name": "odm",
+      "bytes": 2125824,
+      "filesystem": "erofs",
+      "status": "completed"
+    },
+    {
+      "name": "product",
+      "bytes": 1837309952,
+      "filesystem": "erofs",
+      "status": "completed"
+    },
+    {
+      "name": "system_ext",
+      "bytes": 458436608,
+      "filesystem": "erofs",
+      "status": "completed"
+    },
+    {
+      "name": "vendor",
+      "bytes": 1238679552,
+      "filesystem": "erofs",
+      "status": "completed"
+    }
+  ],
+  "errors": [],
+  "schema_version": 3,
+  "firmware": "AP_A146PXXUBEYF5_A146PXXUBEYF5_MQB97294981_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5.zip",
+  "note": "Static evidence only. No device writes. Skipped partitions and unsupported filesystems are not evidence of absent BPF features.",
+  "erofs_decoder": "dump.erofs.exe",
+  "ap_member": "AP_A146PXXUBEYF5_A146PXXUBEYF5_MQB97294981_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+  "super_member": "super.img.lz4",
+  "super_member_bytes": 5267879887,
+  "tar_members_through_super": [
+    {
+      "name": "boot.img.lz4",
+      "bytes": 14443045
+    },
+    {
+      "name": "init_boot.img.lz4",
+      "bytes": 3111061
+    },
+    {
+      "name": "vendor_boot.img.lz4",
+      "bytes": 9112583
+    },
+    {
+      "name": "dtbo.img.lz4",
+      "bytes": 20038
+    },
+    {
+      "name": "recovery.img.lz4",
+      "bytes": 37581464
+    },
+    {
+      "name": "vbmeta.img.lz4",
+      "bytes": 4016
+    },
+    {
+      "name": "super.img.lz4",
+      "bytes": 5267879887
+    }
+  ],
+  "lz4_decoder": "lz4.exe",
+  "image_format": "android_sparse",
+  "expanded_bytes": 9017753600,
+  "sparse_chunk_count": 151,
+  "sparse_block_bytes": 4096,
+  "layout": {
+    "metadata_version": "10.0",
+    "metadata_max_bytes": 65536,
+    "slot_count": 2,
+    "slot": 0,
+    "logical_block_bytes": 4096,
+    "super_device_bytes": 9017753600,
+    "partitions": [
+      {
+        "name": "system",
+        "bytes": 5061636096,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 1048576,
+            "bytes": 5061636096
+          }
+        ]
+      },
+      {
+        "name": "odm",
+        "bytes": 2125824,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5063573504,
+            "bytes": 2125824
+          }
+        ]
+      },
+      {
+        "name": "odm_dlkm",
+        "bytes": 348160,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5066719232,
+            "bytes": 348160
+          }
+        ]
+      },
+      {
+        "name": "product",
+        "bytes": 1837309952,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 5067767808,
+            "bytes": 1837309952
+          }
+        ]
+      },
+      {
+        "name": "system_dlkm",
+        "bytes": 10506240,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 6905921536,
+            "bytes": 10506240
+          }
+        ]
+      },
+      {
+        "name": "system_ext",
+        "bytes": 458436608,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 6917455872,
+            "bytes": 458436608
+          }
+        ]
+      },
+      {
+        "name": "vendor",
+        "bytes": 1238679552,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 7376732160,
+            "bytes": 1238679552
+          }
+        ]
+      },
+      {
+        "name": "vendor_dlkm",
+        "bytes": 34312192,
+        "attributes": 1,
+        "group_index": 1,
+        "extents": [
+          {
+            "logical_offset": 0,
+            "physical_offset": 8616148992,
+            "bytes": 34312192
+          }
+        ]
+      }
+    ],
+    "metadata_copy": "primary"
+  },
+  "scan_mode": "selected-partitions",
+  "helper_ids": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    23,
+    26,
+    31,
+    35,
+    39,
+    40,
+    43,
+    45,
+    46,
+    47,
+    50,
+    68,
+    112,
+    113,
+    114,
+    115,
+    125,
+    130,
+    131,
+    132
+  ]
+}

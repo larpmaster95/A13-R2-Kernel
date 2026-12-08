@@ -27,15 +27,39 @@ aarch64-linux-gnu-gcc -Wall -Wextra -Werror -static -O2 "$root/tests/ringbuf_ver
 # Toolchain versions from the Samsung archive's build script. Official AOSP branches.
 cache="${HOME}/.cache/a13-toolchain"
 mkdir -p "$cache"
-archive_clang="$cache/clang-r383902.tar.gz"
-expected_clang=942afcb1305d173186a5b1c15ca6fad444e5d3e9f4367b4edb573004d19f2d31
-if [[ ! -f "$archive_clang" ]]; then
-  curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$archive_clang.partial"
-  printf '%s  %s\n' "$expected_clang" "$archive_clang.partial" | sha256sum -c -
+clang_revision=8d2790a4af12c1c04e7a86e77d58995070e20cc8
+archive_clang="$cache/clang-r383902-${clang_revision}.tar.gz"
+clang_url="https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/${clang_revision}/clang-r383902.tar.gz"
+# The Gitiles gzip/tar bytes are not the pinned object. Check the entire
+# extracted tree (contents, symlinks and executable modes) before execution.
+verify_archive() {
+  local candidate="$1"
+  rm -rf "$work/clang"
+  mkdir -p "$work/clang"
+  tar -xzf "$candidate" --no-same-owner --same-permissions -C "$work/clang" || return 1
+  python3 "$root/scripts/verify-clang-tree.py" "$work/clang" || return 1
+}
+verified=0
+if [[ -f "$archive_clang" ]]; then
+  if verify_archive "$archive_clang"; then
+    verified=1
+  else
+    echo 'Cached compiler failed verification; removing it.'
+    rm -f "$archive_clang"
+  fi
+fi
+if [[ "$verified" == 0 ]]; then
+  rm -f "$archive_clang.partial"
+  curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 "$clang_url" -o "$archive_clang.partial"
+  if ! verify_archive "$archive_clang.partial"; then
+    rm -f "$archive_clang.partial"
+    echo 'STOP: downloaded compiler archive failed immutable tree verification.'
+    exit 1
+  fi
   mv "$archive_clang.partial" "$archive_clang"
 fi
-printf '%s  %s\n' "$expected_clang" "$archive_clang" | sha256sum -c -
-tar -xzf "$archive_clang" -C "$work/clang"
+printf '%s\n' "$clang_revision" > "$results/clang-source-revision.txt"
+python3 "$root/scripts/verify-clang-tree.py" "$work/clang" > "$results/clang-tree-verification.txt"
 # Use Ubuntu's matched ARM64 cross GCC/binutils for ancillary tools.
 # Clang is still Samsung's specified compiler; no source/config changes.
 # A private tool directory prevents Clang's external assembler search from

@@ -1,0 +1,691 @@
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -112,6 +112,8 @@
+ 	BPF_MAP_TYPE_HASH_OF_MAPS,
+ 	BPF_MAP_TYPE_DEVMAP,
+ 	BPF_MAP_TYPE_SOCKMAP,
++	/* Preserve the upstream ABI gap for unimplemented map types. */
++	BPF_MAP_TYPE_RINGBUF = 27,
+ };
+ 
+ enum bpf_prog_type {
+@@ -752,7 +754,16 @@
+ 	FN(get_netns_cookie),		\
+ 	FN(get_current_ancestor_cgroup_id),	\
+ 	FN(sk_assign),			\
+-	FN(ktime_get_boot_ns),
++	FN(ktime_get_boot_ns),\
++	FN(seq_printf),\
++	FN(seq_write),\
++	FN(sk_cgroup_id),\
++	FN(sk_ancestor_cgroup_id),\
++	FN(ringbuf_output),\
++	FN(ringbuf_reserve),\
++	FN(ringbuf_submit),\
++	FN(ringbuf_discard),\
++	FN(ringbuf_query),
+ 
+ /* integer value in 'imm' field of BPF_CALL instruction selects which helper
+  * function eBPF program intends to call
+@@ -765,6 +776,12 @@
+ #undef __BPF_ENUM_FN
+ 
+ /* All flags used by eBPF helper functions, placed here. */
++#define BPF_RB_NO_WAKEUP (1ULL << 0)
++#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
++#define BPF_RINGBUF_BUSY_BIT (1U << 31)
++#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
++#define BPF_RINGBUF_HDR_SZ 8
++
+ 
+ /* BPF_FUNC_skb_store_bytes flags. */
+ #define BPF_F_RECOMPUTE_CSUM		(1ULL << 0)
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -112,6 +112,8 @@
+ 	BPF_MAP_TYPE_HASH_OF_MAPS,
+ 	BPF_MAP_TYPE_DEVMAP,
+ 	BPF_MAP_TYPE_SOCKMAP,
++	/* Preserve the upstream ABI gap for unimplemented map types. */
++	BPF_MAP_TYPE_RINGBUF = 27,
+ };
+ 
+ enum bpf_prog_type {
+@@ -710,7 +712,16 @@
+ 	FN(get_netns_cookie),		\
+ 	FN(get_current_ancestor_cgroup_id),	\
+ 	FN(sk_assign),			\
+-	FN(ktime_get_boot_ns),
++	FN(ktime_get_boot_ns),\
++	FN(seq_printf),\
++	FN(seq_write),\
++	FN(sk_cgroup_id),\
++	FN(sk_ancestor_cgroup_id),\
++	FN(ringbuf_output),\
++	FN(ringbuf_reserve),\
++	FN(ringbuf_submit),\
++	FN(ringbuf_discard),\
++	FN(ringbuf_query),
+ 
+ /* integer value in 'imm' field of BPF_CALL instruction selects which helper
+  * function eBPF program intends to call
+@@ -723,6 +734,12 @@
+ #undef __BPF_ENUM_FN
+ 
+ /* All flags used by eBPF helper functions, placed here. */
++#define BPF_RB_NO_WAKEUP (1ULL << 0)
++#define BPF_RB_FORCE_WAKEUP (1ULL << 1)
++#define BPF_RINGBUF_BUSY_BIT (1U << 31)
++#define BPF_RINGBUF_DISCARD_BIT (1U << 30)
++#define BPF_RINGBUF_HDR_SZ 8
++
+ 
+ /* BPF_FUNC_skb_store_bytes flags. */
+ #define BPF_F_RECOMPUTE_CSUM		(1ULL << 0)
+diff --git a/kernel/bpf/Makefile b/kernel/bpf/Makefile
+--- a/kernel/bpf/Makefile
++++ b/kernel/bpf/Makefile
+@@ -2,7 +2,7 @@
+ obj-y := core.o
+ CFLAGS_core.o += $(call cc-disable-warning, override-init)
+ 
+-obj-$(CONFIG_BPF_SYSCALL) += syscall.o verifier.o inode.o helpers.o tnum.o
++obj-$(CONFIG_BPF_SYSCALL) += syscall.o verifier.o inode.o helpers.o tnum.o ringbuf.o
+ obj-$(CONFIG_BPF_SYSCALL) += hashtab.o arraymap.o percpu_freelist.o bpf_lru_list.o lpm_trie.o map_in_map.o
+ ifeq ($(CONFIG_NET),y)
+ obj-$(CONFIG_BPF_SYSCALL) += devmap.o
+diff --git a/include/linux/bpf_types.h b/include/linux/bpf_types.h
+--- a/include/linux/bpf_types.h
++++ b/include/linux/bpf_types.h
+@@ -20,6 +20,7 @@
+ BPF_PROG_TYPE(BPF_PROG_TYPE_PERF_EVENT, perf_event_prog_ops)
+ #endif
+ 
++BPF_MAP_TYPE(BPF_MAP_TYPE_RINGBUF, ringbuf_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_ARRAY, array_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_PERCPU_ARRAY, percpu_array_map_ops)
+ BPF_MAP_TYPE(BPF_MAP_TYPE_PROG_ARRAY, prog_array_map_ops)
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -310,6 +310,12 @@
+ #ifdef CONFIG_BPF_SYSCALL
+ DECLARE_PER_CPU(int, bpf_prog_active);
+ 
++struct vm_area_struct;
++struct poll_table_struct;
++extern const struct bpf_func_proto bpf_ringbuf_output_proto;
++int a13_ringbuf_mmap(struct bpf_map *map, struct vm_area_struct *vma);
++unsigned int a13_ringbuf_poll(struct bpf_map *map, struct file *file,
++                            struct poll_table_struct *pts);
+ extern const struct file_operations bpf_map_fops;
+ extern const struct file_operations bpf_prog_fops;
+ 
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -23,6 +23,8 @@
+ #include <linux/version.h>
+ #include <linux/kernel.h>
+ #include <linux/idr.h>
++#include <linux/mm.h>
++#include <linux/poll.h>
+ 
+ #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PROG_ARRAY || \
+ 			   (map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
+@@ -312,7 +314,28 @@
+ 	return -EINVAL;
+ }
+ 
++/* Only the new ring buffer map supports mmap/poll. Keep existing map ABI. */
++static int bpf_map_mmap(struct file *file, struct vm_area_struct *vma)
++{
++    struct bpf_map *map = file->private_data;
++
++    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
++        return -EOPNOTSUPP;
++    return a13_ringbuf_mmap(map, vma);
++}
++
++static unsigned int bpf_map_poll(struct file *file, poll_table *pts)
++{
++    struct bpf_map *map = file->private_data;
++
++    if (map->map_type != BPF_MAP_TYPE_RINGBUF)
++        return DEFAULT_POLLMASK;
++    return a13_ringbuf_poll(map, file, pts);
++}
++
+ const struct file_operations bpf_map_fops = {
++    .mmap = bpf_map_mmap,
++    .poll = bpf_map_poll,
+ #ifdef CONFIG_PROC_FS
+ 	.show_fdinfo	= bpf_map_show_fdinfo,
+ #endif
+diff --git a/kernel/bpf/map_in_map.c b/kernel/bpf/map_in_map.c
+--- a/kernel/bpf/map_in_map.c
++++ b/kernel/bpf/map_in_map.c
+@@ -24,7 +24,8 @@
+ 	 * is a runtime binding.  Doing static check alone
+ 	 * in the verifier is not enough.
+ 	 */
+-	if (inner_map->map_type == BPF_MAP_TYPE_PROG_ARRAY) {
++	if (inner_map->map_type == BPF_MAP_TYPE_PROG_ARRAY ||
++	    inner_map->map_type == BPF_MAP_TYPE_RINGBUF) {
+ 		fdput(f);
+ 		return ERR_PTR(-ENOTSUPP);
+ 	}
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -1708,7 +1708,15 @@
+ 	if (!map)
+ 		return 0;
+ 
+-	/* We need a two way check, first is from map perspective ... */
++	/* Ring buffers have no key/value lookup ABI. */
++    if (map->map_type == BPF_MAP_TYPE_RINGBUF &&
++        func_id != BPF_FUNC_ringbuf_output)
++        goto error;
++    if (func_id == BPF_FUNC_ringbuf_output &&
++        map->map_type != BPF_MAP_TYPE_RINGBUF)
++        goto error;
++
++    /* We need a two way check, first is from map perspective ... */
+ 	switch (map->map_type) {
+ 	case BPF_MAP_TYPE_PROG_ARRAY:
+ 		if (func_id != BPF_FUNC_tail_call)
+@@ -1881,7 +1889,13 @@
+ 	}
+ 
+ 	/* check args */
+-	err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
++	if (func_id == BPF_FUNC_ringbuf_output &&
++        (!capable(CAP_SYS_ADMIN) || cur_regs(env)[BPF_REG_2].type != PTR_TO_STACK)) {
++        verbose("ringbuf output requires privileged load and initialized stack\n");
++        return -EACCES;
++    }
++
++    err = check_func_arg(env, BPF_REG_1, fn->arg1_type, &meta);
+ 	if (err)
+ 		return err;
+ 	err = check_func_arg(env, BPF_REG_2, fn->arg2_type, &meta);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -483,6 +483,8 @@
+ 		return &bpf_ktime_get_ns_proto;
+ 	case BPF_FUNC_ktime_get_boot_ns:
+ 		return &bpf_ktime_get_boot_ns_proto;
++	case BPF_FUNC_ringbuf_output:
++		return &bpf_ringbuf_output_proto;
+ 	case BPF_FUNC_tail_call:
+ 		return &bpf_tail_call_proto;
+ 	case BPF_FUNC_get_current_pid_tgid:
+diff --git a/net/core/filter.c b/net/core/filter.c
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3189,6 +3189,10 @@
+ 		return &bpf_ktime_get_ns_proto;
+ 	case BPF_FUNC_ktime_get_boot_ns:
+ 		return &bpf_ktime_get_boot_ns_proto;
++#ifdef CONFIG_BPF_SYSCALL
++	case BPF_FUNC_ringbuf_output:
++		return &bpf_ringbuf_output_proto;
++#endif
+ 	case BPF_FUNC_trace_printk:
+ 		if (capable(CAP_SYS_ADMIN))
+ 			return bpf_get_trace_printk_proto();
+diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+new file mode 100644
+--- /dev/null
++++ b/kernel/bpf/ringbuf.c
+@@ -0,0 +1,446 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Ring buffer implementation adapted from supplied PhoenixKernel snapshot.
++ * Original upstream: Andrii Nakryiko, commit 457f44363a88.
++ * Only copied output is exposed; reserve/submit/discard intentionally absent.
++ */
++#include <linux/bpf.h>
++#include <linux/err.h>
++#include <linux/irq_work.h>
++#include <linux/slab.h>
++#include <linux/filter.h>
++#include <linux/mm.h>
++#include <linux/vmalloc.h>
++#include <linux/wait.h>
++#include <linux/poll.h>
++#include <linux/kmemleak.h>
++
++#define RINGBUF_CREATE_FLAG_MASK (BPF_F_NUMA_NODE)
++
++/* non-mmap()'able part of bpf_ringbuf (everything up to consumer page) */
++#define RINGBUF_PGOFF \
++	(offsetof(struct bpf_ringbuf, consumer_pos) >> PAGE_SHIFT)
++/* consumer page and producer page */
++#define RINGBUF_POS_PAGES 2
++
++#define RINGBUF_MAX_RECORD_SZ (UINT_MAX/4)
++
++/* Maximum size of ring buffer area is limited by 32-bit page offset within
++ * record header, counted in pages. Reserve 8 bits for extensibility, and take
++ * into account few extra pages for consumer/producer pages and
++ * non-mmap()'able parts. This gives 64GB limit, which seems plenty for single
++ * ring buffer.
++ */
++#define RINGBUF_MAX_DATA_SZ \
++	(((1ULL << 24) - RINGBUF_POS_PAGES - RINGBUF_PGOFF) * PAGE_SIZE)
++
++struct bpf_ringbuf {
++	wait_queue_head_t waitq;
++	struct irq_work work;
++	u64 mask;
++	struct page **pages;
++	int nr_pages;
++	spinlock_t spinlock ____cacheline_aligned_in_smp;
++	/* Consumer and producer counters are put into separate pages to allow
++	 * mapping consumer page as r/w, but restrict producer page to r/o.
++	 * This protects producer position from being modified by user-space
++	 * application and ruining in-kernel position tracking.
++	 * Note that the pending counter is placed in the same
++	 * page as the producer, so that it shares the same cache line.
++	 */
++	unsigned long consumer_pos __aligned(PAGE_SIZE);
++	unsigned long producer_pos __aligned(PAGE_SIZE);
++	unsigned long pending_pos;
++	char data[] __aligned(PAGE_SIZE);
++};
++
++struct bpf_ringbuf_map {
++	struct bpf_map map;
++	struct bpf_ringbuf *rb;
++};
++
++/* 8-byte ring buffer record header structure */
++struct bpf_ringbuf_hdr {
++	u32 len;
++	u32 pg_off;
++};
++
++static struct bpf_ringbuf *bpf_ringbuf_area_alloc(size_t data_sz, int numa_node)
++{
++	const gfp_t flags = GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN |
++			    __GFP_ZERO;
++	int nr_meta_pages = RINGBUF_PGOFF + RINGBUF_POS_PAGES;
++	int nr_data_pages = data_sz >> PAGE_SHIFT;
++	int nr_pages = nr_meta_pages + nr_data_pages;
++	struct page **pages, *page;
++	struct bpf_ringbuf *rb;
++	size_t array_size;
++	int i;
++
++	/* Each data page is mapped twice to allow "virtual"
++	 * continuous read of samples wrapping around the end of ring
++	 * buffer area:
++	 * ------------------------------------------------------
++	 * | meta pages |  real data pages  |  same data pages  |
++	 * ------------------------------------------------------
++	 * |            | 1 2 3 4 5 6 7 8 9 | 1 2 3 4 5 6 7 8 9 |
++	 * ------------------------------------------------------
++	 * |            | TA             DA | TA             DA |
++	 * ------------------------------------------------------
++	 *                               ^^^^^^^
++	 *                                  |
++	 * Here, no need to worry about special handling of wrapped-around
++	 * data due to double-mapped data pages. This works both in kernel and
++	 * when mmap()'ed in user-space, simplifying both kernel and
++	 * user-space implementations significantly.
++	 */
++	array_size = (nr_meta_pages + 2 * nr_data_pages) * sizeof(*pages);
++	if (array_size > PAGE_SIZE)
++		pages = vmalloc_node(array_size, numa_node);
++	else
++		pages = kmalloc_node(array_size, flags, numa_node);
++	if (!pages)
++		return NULL;
++
++	for (i = 0; i < nr_pages; i++) {
++		page = alloc_pages_node(numa_node, flags, 0);
++		if (!page) {
++			nr_pages = i;
++			goto err_free_pages;
++		}
++		pages[i] = page;
++		if (i >= nr_meta_pages)
++			pages[nr_data_pages + i] = page;
++	}
++
++	rb = vmap(pages, nr_meta_pages + 2 * nr_data_pages,
++		  VM_MAP | VM_USERMAP, PAGE_KERNEL);
++	if (rb) {
++		kmemleak_not_leak(pages);
++		rb->pages = pages;
++		rb->nr_pages = nr_pages;
++		return rb;
++	}
++
++err_free_pages:
++	for (i = 0; i < nr_pages; i++)
++		__free_page(pages[i]);
++	kvfree(pages);
++	return NULL;
++}
++
++static void bpf_ringbuf_notify(struct irq_work *work)
++{
++	struct bpf_ringbuf *rb = container_of(work, struct bpf_ringbuf, work);
++
++	wake_up_all(&rb->waitq);
++}
++
++static struct bpf_ringbuf *bpf_ringbuf_alloc(size_t data_sz, int numa_node)
++{
++	struct bpf_ringbuf *rb;
++
++	rb = bpf_ringbuf_area_alloc(data_sz, numa_node);
++	if (!rb)
++		return ERR_PTR(-ENOMEM);
++
++	spin_lock_init(&rb->spinlock);
++	init_waitqueue_head(&rb->waitq);
++	init_irq_work(&rb->work, bpf_ringbuf_notify);
++
++	rb->mask = data_sz - 1;
++	rb->consumer_pos = 0;
++	rb->producer_pos = 0;
++	rb->pending_pos = 0;
++
++	return rb;
++}
++
++static struct bpf_map *ringbuf_map_alloc(union bpf_attr *attr)
++{
++	struct bpf_ringbuf_map *rb_map;
++	u64 cost;
++	int err;
++
++    /* This experimental backport is restricted to privileged callers. */
++    if (!capable(CAP_SYS_ADMIN))
++        return ERR_PTR(-EPERM);
++    if (attr->map_flags & ~RINGBUF_CREATE_FLAG_MASK)
++        return ERR_PTR(-EINVAL);
++    if (attr->key_size || attr->value_size ||
++        !is_power_of_2(attr->max_entries) ||
++        !PAGE_ALIGNED(attr->max_entries))
++        return ERR_PTR(-EINVAL);
++    /* Bound allocation and virtual alias count on this legacy kernel. */
++    if (attr->max_entries > (64U << 20))
++        return ERR_PTR(-E2BIG);
++
++    /* Account for backing pages, map metadata and the page pointer array. */
++    cost = (u64)attr->max_entries + sizeof(struct bpf_ringbuf) +
++           sizeof(struct bpf_ringbuf_map) +
++           (RINGBUF_PGOFF + RINGBUF_POS_PAGES +
++            2ULL * (attr->max_entries >> PAGE_SHIFT)) * sizeof(struct page *);
++    cost = DIV_ROUND_UP_ULL(cost, PAGE_SIZE);
++    err = bpf_map_precharge_memlock((u32)cost);
++    if (err)
++        return ERR_PTR(err);
++    rb_map = kzalloc(sizeof(*rb_map), GFP_USER);
++    if (!rb_map)
++        return ERR_PTR(-ENOMEM);
++    rb_map->map.map_type = attr->map_type;
++    rb_map->map.key_size = attr->key_size;
++    rb_map->map.value_size = attr->value_size;
++    rb_map->map.max_entries = attr->max_entries;
++    rb_map->map.map_flags = attr->map_flags;
++    rb_map->map.numa_node = bpf_map_attr_numa_node(attr);
++    rb_map->map.pages = cost;
++    rb_map->rb = bpf_ringbuf_alloc(attr->max_entries, rb_map->map.numa_node);
++    if (IS_ERR(rb_map->rb)) {
++        err = PTR_ERR(rb_map->rb);
++        kfree(rb_map);
++        return ERR_PTR(err);
++    }
++    return &rb_map->map;
++}
++
++static void bpf_ringbuf_free(struct bpf_ringbuf *rb)
++{
++	/* copy pages pointer and nr_pages to local variable, as we are going
++	 * to unmap rb itself with vunmap() below
++	 */
++	struct page **pages = rb->pages;
++	int i, nr_pages = rb->nr_pages;
++
++	irq_work_sync(&rb->work);
++	vunmap(rb);
++	for (i = 0; i < nr_pages; i++)
++		__free_page(pages[i]);
++	kvfree(pages);
++}
++
++static void ringbuf_map_free(struct bpf_map *map)
++{
++	struct bpf_ringbuf_map *rb_map;
++
++	rb_map = container_of(map, struct bpf_ringbuf_map, map);
++	bpf_ringbuf_free(rb_map->rb);
++	kfree(rb_map);
++}
++
++static void *ringbuf_map_lookup_elem(struct bpf_map *map, void *key)
++{
++	return NULL;
++}
++
++static int ringbuf_map_update_elem(struct bpf_map *map, void *key, void *value,
++				   u64 flags)
++{
++	return -ENOTSUPP;
++}
++
++static int ringbuf_map_delete_elem(struct bpf_map *map, void *key)
++{
++	return -ENOTSUPP;
++}
++
++static int ringbuf_map_get_next_key(struct bpf_map *map, void *key,
++				    void *next_key)
++{
++	return -ENOTSUPP;
++}
++
++int a13_ringbuf_mmap(struct bpf_map *map, struct vm_area_struct *vma)
++{
++	struct bpf_ringbuf_map *rb_map;
++
++	/* Only expose consumer, producer and data pages; never metadata. */
++    unsigned long pages = (vma->vm_end - vma->vm_start) >> PAGE_SHIFT;
++    unsigned long total = RINGBUF_POS_PAGES +
++                          2UL * (map->max_entries >> PAGE_SHIFT);
++    rb_map = container_of(map, struct bpf_ringbuf_map, map);
++    if (!(vma->vm_flags & VM_SHARED) || (vma->vm_flags & VM_EXEC) ||
++        !pages || vma->vm_pgoff >= total || pages > total - vma->vm_pgoff)
++        return -EINVAL;
++    vma->vm_flags &= ~VM_MAYEXEC;
++    if (vma->vm_flags & VM_WRITE) {
++        if (vma->vm_pgoff != 0 || pages != 1)
++            return -EPERM;
++    } else {
++        vma->vm_flags &= ~VM_MAYWRITE;
++    }
++    return remap_vmalloc_range(vma, rb_map->rb,
++                               vma->vm_pgoff + RINGBUF_PGOFF);
++}
++
++static unsigned long ringbuf_avail_data_sz(struct bpf_ringbuf *rb)
++{
++	unsigned long cons_pos, prod_pos;
++
++	cons_pos = smp_load_acquire(&rb->consumer_pos);
++	prod_pos = smp_load_acquire(&rb->producer_pos);
++	return prod_pos - cons_pos;
++}
++
++unsigned int a13_ringbuf_poll(struct bpf_map *map, struct file *filp,
++				 struct poll_table_struct *pts)
++{
++	struct bpf_ringbuf_map *rb_map;
++
++	rb_map = container_of(map, struct bpf_ringbuf_map, map);
++	poll_wait(filp, &rb_map->rb->waitq, pts);
++
++	if (ringbuf_avail_data_sz(rb_map->rb))
++		return POLLIN | POLLRDNORM;
++	return 0;
++}
++
++const struct bpf_map_ops ringbuf_map_ops = {
++	.map_alloc = ringbuf_map_alloc,
++	.map_free = ringbuf_map_free,
++	.map_lookup_elem = ringbuf_map_lookup_elem,
++	.map_update_elem = ringbuf_map_update_elem,
++	.map_delete_elem = ringbuf_map_delete_elem,
++	.map_get_next_key = ringbuf_map_get_next_key,
++};
++
++/* Given pointer to ring buffer record metadata and struct bpf_ringbuf itself,
++ * calculate offset from record metadata to ring buffer in pages, rounded
++ * down. This page offset is stored as part of record metadata and allows to
++ * restore struct bpf_ringbuf * from record pointer. This page offset is
++ * stored at offset 4 of record metadata header.
++ */
++static size_t bpf_ringbuf_rec_pg_off(struct bpf_ringbuf *rb,
++				     struct bpf_ringbuf_hdr *hdr)
++{
++	return ((void *)hdr - (void *)rb) >> PAGE_SHIFT;
++}
++
++/* Given pointer to ring buffer record header, restore pointer to struct
++ * bpf_ringbuf itself by using page offset stored at offset 4
++ */
++static struct bpf_ringbuf *
++bpf_ringbuf_restore_from_rec(struct bpf_ringbuf_hdr *hdr)
++{
++	unsigned long addr = (unsigned long)(void *)hdr;
++	unsigned long off = (unsigned long)hdr->pg_off << PAGE_SHIFT;
++
++	return (void*)((addr & PAGE_MASK) - off);
++}
++
++static void *__bpf_ringbuf_reserve(struct bpf_ringbuf *rb, u64 size)
++{
++	unsigned long cons_pos, prod_pos, new_prod_pos, pend_pos, flags;
++	struct bpf_ringbuf_hdr *hdr;
++	u32 len, pg_off, tmp_size, hdr_len;
++
++	if (unlikely(size > RINGBUF_MAX_RECORD_SZ))
++		return NULL;
++
++	len = round_up(size + BPF_RINGBUF_HDR_SZ, 8);
++	if (len > rb->mask + 1)
++		return NULL;
++
++	cons_pos = smp_load_acquire(&rb->consumer_pos);
++
++	if (in_nmi()) {
++		if (!spin_trylock_irqsave(&rb->spinlock, flags))
++			return NULL;
++	} else {
++		spin_lock_irqsave(&rb->spinlock, flags);
++	}
++
++	pend_pos = rb->pending_pos;
++	prod_pos = rb->producer_pos;
++	new_prod_pos = prod_pos + len;
++
++	while (pend_pos < prod_pos) {
++		hdr = (void *)rb->data + (pend_pos & rb->mask);
++		hdr_len = READ_ONCE(hdr->len);
++		if (hdr_len & BPF_RINGBUF_BUSY_BIT)
++			break;
++		tmp_size = hdr_len & ~BPF_RINGBUF_DISCARD_BIT;
++		tmp_size = round_up(tmp_size + BPF_RINGBUF_HDR_SZ, 8);
++		pend_pos += tmp_size;
++	}
++	rb->pending_pos = pend_pos;
++
++	/* check for out of ringbuf space:
++	 * - by ensuring producer position doesn't advance more than
++	 *   (ringbuf_size - 1) ahead
++	 * - by ensuring oldest not yet committed record until newest
++	 *   record does not span more than (ringbuf_size - 1)
++	 */
++	if (new_prod_pos - cons_pos > rb->mask ||
++	    new_prod_pos - pend_pos > rb->mask) {
++		spin_unlock_irqrestore(&rb->spinlock, flags);
++		return NULL;
++	}
++
++	hdr = (void *)rb->data + (prod_pos & rb->mask);
++	pg_off = bpf_ringbuf_rec_pg_off(rb, hdr);
++	hdr->len = size | BPF_RINGBUF_BUSY_BIT;
++	hdr->pg_off = pg_off;
++
++	/* pairs with consumer's smp_load_acquire() */
++	smp_store_release(&rb->producer_pos, new_prod_pos);
++
++	spin_unlock_irqrestore(&rb->spinlock, flags);
++
++	return (void *)hdr + BPF_RINGBUF_HDR_SZ;
++}
++
++static void bpf_ringbuf_commit(void *sample, u64 flags, bool discard)
++{
++	unsigned long rec_pos, cons_pos;
++	struct bpf_ringbuf_hdr *hdr;
++	struct bpf_ringbuf *rb;
++	u32 new_len;
++
++	hdr = sample - BPF_RINGBUF_HDR_SZ;
++	rb = bpf_ringbuf_restore_from_rec(hdr);
++	new_len = hdr->len ^ BPF_RINGBUF_BUSY_BIT;
++	if (discard)
++		new_len |= BPF_RINGBUF_DISCARD_BIT;
++
++	/* update record header with correct final size prefix */
++	xchg(&hdr->len, new_len);
++
++	/* if consumer caught up and is waiting for our record, notify about
++	 * new data availability
++	 */
++	rec_pos = (void *)hdr - (void *)rb->data;
++	cons_pos = smp_load_acquire(&rb->consumer_pos) & rb->mask;
++
++	if (flags & BPF_RB_FORCE_WAKEUP)
++		irq_work_queue(&rb->work);
++	else if (cons_pos == rec_pos && !(flags & BPF_RB_NO_WAKEUP))
++		irq_work_queue(&rb->work);
++}
++
++BPF_CALL_4(bpf_ringbuf_output, struct bpf_map *, map, void *, data, u64, size,
++	   u64, flags)
++{
++	struct bpf_ringbuf_map *rb_map;
++	void *rec;
++
++	if (unlikely(!size || size > MAX_BPF_STACK ||
++                     flags & ~(BPF_RB_NO_WAKEUP | BPF_RB_FORCE_WAKEUP)))
++		return -EINVAL;
++
++	rb_map = container_of(map, struct bpf_ringbuf_map, map);
++	rec = __bpf_ringbuf_reserve(rb_map->rb, size);
++	if (!rec)
++		return -EAGAIN;
++
++	memcpy(rec, data, size);
++	bpf_ringbuf_commit(rec, flags, false /* discard */);
++	return 0;
++}
++
++const struct bpf_func_proto bpf_ringbuf_output_proto = {
++	.func		= bpf_ringbuf_output,
++	.ret_type	= RET_INTEGER,
++	.arg1_type	= ARG_CONST_MAP_PTR,
++	.arg2_type	= ARG_PTR_TO_MEM,
++	.arg3_type	= ARG_CONST_SIZE_OR_ZERO,
++	.arg4_type	= ARG_ANYTHING,
++};

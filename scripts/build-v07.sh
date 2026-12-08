@@ -16,9 +16,7 @@ chmod -R u+rwX "$work/kernel"
 test -f "$work/kernel/arch/arm64/configs/a13x_defconfig"
 head -n 6 "$work/kernel/Makefile" | tee "$results/source-version.txt"
 cp "$work/kernel/arch/arm64/configs/a13x_defconfig" "$results/source-defconfig.txt"
-patch_args=()
-if [[ -f "$root/compatibility/reviewed.patch" ]]; then patch_args+=(--patch "$root/compatibility/reviewed.patch"); fi
-python3 "$root/scripts/import-v07.py" --kernel "$work/kernel" --results "$results" --donor "$root/reference/donor-bpf-objects.json" "${patch_args[@]}"
+python3 "$root/scripts/apply-targeted-ringbuf.py" --kernel "$work/kernel" --results "$results"
 
 # Toolchain versions from the Samsung archive's build script. Official AOSP branches.
 curl --fail --location --retry 3 'https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz' -o "$work/clang.tar.gz"
@@ -107,4 +105,4 @@ python3 "$root/scripts/erofs-audit.py" abi --root "$root" --results "$results"
 find "$work/out/arch/arm64/boot" -maxdepth 1 -type f \( -name Image -o -name Image.gz \) -exec sha256sum {} + > "$results/image-hashes.txt"
 test -s "$results/image-hashes.txt"
 find "$work/out" -name '*.ko' -printf '%P\n' | sort > "$results/modules.txt"
-printf 'v0.7 candidate compiled and passed existing static config/ABI gates. No installation package created.\n' > "$results/COMPLETE.txt"
+printf 'v0.7 targeted output-only candidate compiled and passed existing static config/ABI gates. Not Android 15 ready. No installation package created.\n' > "$results/COMPLETE.txt"

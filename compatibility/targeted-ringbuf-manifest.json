@@ -1,0 +1,46 @@
+{
+  "include/uapi/linux/bpf.h": {
+    "before": "3a95742c20f4840031d054acfca0000fbbe75164fd077f17b05680e6e3db9602",
+    "after": "936031ba7ea3732d67414f8a763f50c05cdf9db49370ea6b4aee26f8c608bf2c"
+  },
+  "tools/include/uapi/linux/bpf.h": {
+    "before": "c08dccdee68260e6ead987f73ad08ac3778520414e894527442e3c99bf48d095",
+    "after": "ce0ad0e6c78dad96835c906414aadb1e75e8c62d8ebeb463bdcb11fafb0c143f"
+  },
+  "kernel/bpf/Makefile": {
+    "before": "2a8e982c57ca3b9ac202c62f3cd168b9f52cb0c7e180f2d53880908e4c951d63",
+    "after": "2977fe137b104d3c48bce52e05f2b95243d6ac1cc0728a0cff2aa6ffa2a4e560"
+  },
+  "include/linux/bpf_types.h": {
+    "before": "24e1e8fb1471eb779ffc3d131b00cd715430e956d8148320d3f61e7699e7a2ca",
+    "after": "a69a0be0b6eb723b01fc351af755e3a156abf4c051135c508af48984d8ac2198"
+  },
+  "include/linux/bpf.h": {
+    "before": "2540236806e05d9e01a25ebc8e1438ed9212697bcc21b2328245b156d8db08f5",
+    "after": "bc724482daf4a2eb034535334815180648ad8d0650f0162f3a6876b53359b32f"
+  },
+  "kernel/bpf/syscall.c": {
+    "before": "c5bc2558399e5769d94aa6c81577e18d46cb1a4305b076042d03b7a979bd22ef",
+    "after": "f0bb7fefd02f14f1f6caf0263ea9dff38e76ee1aeb353562f34e1808b87e5407"
+  },
+  "kernel/bpf/map_in_map.c": {
+    "before": "fae6b899605d5ac47b7447e3320ee95e1fc7c5c092ed48e73236a9cc56377738",
+    "after": "18beff9d4e90e12e735d8bbf389a5d3ed2cee0f5451547af3c35288da661ab36"
+  },
+  "kernel/bpf/verifier.c": {
+    "before": "f0ea9744958ab3b268e971728d587622c2f52038ea2f5f4fc3d6938b22a493e2",
+    "after": "fd652f966a6f857ccfa243f1275ad2086b806586483291d6a37c75480f375fa6"
+  },
+  "kernel/trace/bpf_trace.c": {
+    "before": "a70de74c71d2c122b9078a9c8a2874610bf5935a2efe8b124d6f43b9062d6d05",
+    "after": "02fd12c50e4f32d762810b844dd04a554882a9dfdddfe7be4afbd34df5f5b113"
+  },
+  "net/core/filter.c": {
+    "before": "29e9432cf6b3add350c42c1190b5e5620b2719a74130dbeb08fdccfd850c76ec",
+    "after": "75e8289fc58bcfadf672e731f0a9cadf8e3727bfab0f906ee8d9d951f65942f2"
+  },
+  "kernel/bpf/ringbuf.c": {
+    "before": null,
+    "after": "e9535e0cb6afdceda49b3e24d4844da25489c973ce8e141eac8e7036d740f493"
+  }
+}

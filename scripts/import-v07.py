@@ -2,6 +2,7 @@
 """Apply real backport source changes as a three-way merge, never replace files blindly."""
 import argparse, hashlib, json, pathlib, re, subprocess, sys
 from conflict_bundle import capture
+from replay_v07 import replay
 
 # A deliberately bounded candidate. Changes outside this scope may still be
 # necessary; compilation failures are not worked around automatically.
@@ -45,8 +46,15 @@ def main():
     try:
         if (k/'.git').exists(): raise RuntimeError('Refusing to modify existing git tree; use fresh extracted Samsung source')
         run(k,'init','-q');run(k,'config','user.name','A13 v0.7 build');run(k,'config','user.email','a13-build@example.invalid')
+        bundle=pathlib.Path(__file__).resolve().parents[1]/'compatibility/v07-replay'
+        pinned=not a.patch and (bundle/'snapshot.patch').is_file()
         if a.patch:
             patch=a.patch.read_bytes(); report['source']='local reviewed patch'
+        elif pinned:
+            manifest=json.loads((bundle/'manifest.json').read_text())
+            patch=(bundle/'snapshot.patch').read_bytes()
+            report['source']='pinned snapshot from supplied integration-results; staged review only'
+            report['base_commit']=manifest['base_commit'];report['tip_commit']=manifest['tip_commit']
         else:
             for name,url,ref in [('base',a.base_repo,a.base),('tip',a.tip_repo,a.tip)]:
                 run(k,'remote','add',name,url)
@@ -80,8 +88,17 @@ def main():
         apply_args=['apply','--index','--whitespace=nowarn']
         if not a.patch: apply_args.append('--3way')
         try:
-            run(k,*apply_args,str(o/'v07-proposed.patch'))
-        except subprocess.CalledProcessError:
+            if pinned:
+                entries=replay(k,o,bundle,patch,paths)
+                report['replay_counts']={x:sum(e['status']==x for e in entries) for x in sorted({e['status'] for e in entries})}
+                if any(e['status'].startswith('blocked') for e in entries):
+                    raise RuntimeError('Pinned replay contains unresolved files; build prohibited')
+                # Even a clean textual replay of this broad snapshot is not a
+                # dependency-complete backport. Require a reviewed local patch.
+                raise RuntimeError('Snapshot replay is for source review only; a dependency-reviewed patch is required')
+            else:
+                run(k,*apply_args,str(o/'v07-proposed.patch'))
+        except (subprocess.CalledProcessError,RuntimeError):
             try:
                 manifest=capture(k,o/'v07-conflicts',paths,patch,report)
                 report['conflicts']=manifest['conflicts'];report['conflict_bundle']='v07-conflicts/manifest.json'

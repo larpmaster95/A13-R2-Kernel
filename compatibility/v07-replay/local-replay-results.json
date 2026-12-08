@@ -1,0 +1,511 @@
+[
+  {
+    "path": "arch/arm64/net/bpf_jit_comp.c",
+    "base_oid": "1bbb457c293f91d88ae3c149caee0b7f80ed8767",
+    "incoming_oid": "8bd8cb17ad056fa8761261e6fc5075eab09c5f2b",
+    "detail": "error: patch failed: arch/arm64/net/bpf_jit_comp.c:930\nerror: arch/arm64/net/bpf_jit_comp.c: patch does not apply\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "include/linux/bpf-cgroup.h",
+    "base_oid": "44dfae288fcf1b71a4ad6b521a2b242bba11ae2a",
+    "incoming_oid": "91b9669785418d4a36d2c196d06e34605c820cf8",
+    "detail": "Applied patch to 'include/linux/bpf-cgroup.h' with conflicts.\nU include/linux/bpf-cgroup.h\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "include/linux/bpf.h",
+    "base_oid": "e9e87599338e5f00eb031eb5c33c5cde55477d7f",
+    "incoming_oid": "f15e7bf46dee7800e072128f0b88ee50d11cb78c",
+    "detail": "Applied patch to 'include/linux/bpf.h' with conflicts.\nU include/linux/bpf.h\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "include/linux/bpf_lsm.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "aaacb6aafc87e89cfbc41f6522d5946db365eb6e",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "include/linux/bpf_types.h",
+    "base_oid": "e1149327a0c0e00b9fad7a9b152e0ac2a58dda17",
+    "incoming_oid": "a8137bb6dd3c223e42426c3b6d6442af0d63c762",
+    "detail": "Applied patch to 'include/linux/bpf_types.h' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "include/linux/bpf_verifier.h",
+    "base_oid": "d8b3240cfe6eed50fab4521eba48bdf5e000871e",
+    "incoming_oid": "74473b035bf464f35f8015d7eae5b65ba1a20f5c",
+    "detail": "Applied patch to 'include/linux/bpf_verifier.h' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "include/linux/btf.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "2bf64182966426c177dbc7d9830af70e58726e1e",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "include/linux/btf_ids.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "c196884a7fafdb8f03253dc15253a1a5fcf0a72e",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "include/linux/filter.h",
+    "base_oid": "5ca676d646529c7685ca1e24e19b4ea0a02b54b7",
+    "incoming_oid": "4fbe6f5f112d3d25c96dd5af4a89b78aba6426be",
+    "detail": "Applied patch to 'include/linux/filter.h' with conflicts.\nU include/linux/filter.h\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "include/net/sock.h",
+    "base_oid": "c6a003bc4737c81d14776b79284d9af00cbc9e99",
+    "incoming_oid": "0023a2d6c8c27c89cb3f1a9001459e479d1bfb72",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "include/trace/events/bpf.h",
+    "base_oid": "cc749d7099fbb5539cbf3c02274522a926a92cab",
+    "incoming_oid": "0000000000000000000000000000000000000000",
+    "status": "blocked_deletion",
+    "detail": "Deletion requires dependency review; original retained."
+  },
+  {
+    "path": "include/uapi/linux/bpf.h",
+    "base_oid": "30f2ce76b5170c8ea04f93a8f8f70f4633e4322b",
+    "incoming_oid": "0b322c1c85fa0a64067ce7cb4147eb201be1c8b4",
+    "status": "reviewed_header"
+  },
+  {
+    "path": "include/uapi/linux/btf.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "9683f6425aa0506143e1ab4a955872ffb3598cbb",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/Makefile",
+    "base_oid": "be282c135a663dbb85a4ddb30abcfa26b0d127ac",
+    "incoming_oid": "c1b9f71ee6aac480d935f2301d339765e301361d",
+    "detail": "Applied patch to 'kernel/bpf/Makefile' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/arraymap.c",
+    "base_oid": "a8f55ea4146b27e82512b983621480a5d43bcbe7",
+    "incoming_oid": "00546c9f4064b94f6ea7bad9bb9d4c7e4b1a72a6",
+    "detail": "Applied patch to 'kernel/bpf/arraymap.c' with conflicts.\nU kernel/bpf/arraymap.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/bpf_inode_storage.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "a4ac48c7dada12558bacc289cdd16d523b7669b3",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_iter.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "e8957e911de31546947d92601728f7b6d6afa26c",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_local_storage.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "f753965726205c7f6b7f59366065048a5e0095d3",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_lru_list.c",
+    "base_oid": "e6ef4401a13804b6a6604bf22671e0c9dc4d39b2",
+    "incoming_oid": "3dabdd137d102191b706be71f0ff633bbd0406df",
+    "detail": "Applied patch to 'kernel/bpf/bpf_lru_list.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_lru_list.h",
+    "base_oid": "7d4f89b7cb84167f9ca94b154ae32b3df77cf9f4",
+    "incoming_oid": "9c12ee453c61613115e0eaf1d8b9ba305724b195",
+    "detail": "Applied patch to 'kernel/bpf/bpf_lru_list.h' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_lsm.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "56cc5a915f6703358c52231583c86429fb8f4220",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_struct_ops.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "dea199bca5f8191ca77242dd2b3ffcfa357302b9",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/bpf_struct_ops_types.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "066d83ea1c99c580b9b0d898c55dd7c7eb52d7fa",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/btf.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "4ecce67529d64d2df688b800f828a4d43d530888",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/cgroup.c",
+    "base_oid": "546113430049d63ec178160d5a8b57e19e210505",
+    "incoming_oid": "6b8a256c0705b0ec4372989d0907ec2a8facfc40",
+    "detail": "Applied patch to 'kernel/bpf/cgroup.c' with conflicts.\nU kernel/bpf/cgroup.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/core.c",
+    "base_oid": "e7211b0fa27cfc4dd9aeb74c8360691b3a5cc5db",
+    "incoming_oid": "c9b9b0e5f862f3a8d608570e1f1f3e249f350238",
+    "detail": "Applied patch to 'kernel/bpf/core.c' with conflicts.\nU kernel/bpf/core.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/cpumap.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "1e7bb6fbb122919f8d3cbc481ac647083643b076",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/devmap.c",
+    "base_oid": "1060eee6c8d5fdc975b1fa4965b20783e800e0fb",
+    "incoming_oid": "e805811ac2c98d89428289af052541002e8f97ea",
+    "detail": "Applied patch to 'kernel/bpf/devmap.c' with conflicts.\nU kernel/bpf/devmap.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/disasm.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "ff1dd7d45b58ab00d0f3ea5b317ed3b9bd6e6e8f",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/disasm.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "e546b18d27daeda77548d00ad9f56af24a55d58f",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/dispatcher.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "2444bd15cc2d03da179102574720f3ef7a4fffca",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/hashtab.c",
+    "base_oid": "505e69854eb880632d1956047e1afce814769ce5",
+    "incoming_oid": "fdcbb7f6b1d58f89a0ebe3958b1fbc4f79dd680f",
+    "detail": "Applied patch to 'kernel/bpf/hashtab.c' with conflicts.\nU kernel/bpf/hashtab.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/helpers.c",
+    "base_oid": "3d24e238221ecdf4208fa31fef63b645d1e0437a",
+    "incoming_oid": "fdc94de89086b06b59142511fa86cfb54241dcc8",
+    "detail": "Applied patch to 'kernel/bpf/helpers.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/inode.c",
+    "base_oid": "ccf9ffd5da7859a73538e1d02dced3a19563fa82",
+    "incoming_oid": "3f1de7eaee2ac52ddf76c929426a71549eca01df",
+    "detail": "Applied patch to 'kernel/bpf/inode.c' with conflicts.\nU kernel/bpf/inode.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/local_storage.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "b139247d2dd33daaa375b1341f93064ed57fac59",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/lpm_trie.c",
+    "base_oid": "c28c584b734e4a6b0330d943a05b37f7492a60e4",
+    "incoming_oid": "d833d74c1c673683595b84a78d4169139901a606",
+    "detail": "Applied patch to 'kernel/bpf/lpm_trie.c' with conflicts.\nU kernel/bpf/lpm_trie.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/map_in_map.c",
+    "base_oid": "c0c494b7647bd6fdd365dab749768f46dc29a2a3",
+    "incoming_oid": "39ab0b68cade574acb7a8226566e30aa91307ee1",
+    "detail": "Applied patch to 'kernel/bpf/map_in_map.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/map_in_map.h",
+    "base_oid": "6183db9ec08cce0ba6aaa656cffdcb710bb8c797",
+    "incoming_oid": "bcb7534afb3c0d073222a20bc7d38538e986ee27",
+    "detail": "Applied patch to 'kernel/bpf/map_in_map.h' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/map_iter.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "6a9542af4212a12e70c7c045a2c54025b3dce30c",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/net_namespace.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "371def62c86c44e6ca455eda66ce39b74d508716",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/offload.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "3668a0bc18ecca86dfc34ab79d978f6444b20e70",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/percpu_freelist.c",
+    "base_oid": "0c1b4ba9e90e755f7cef80e1267ed2c9557d5354",
+    "incoming_oid": "bbab8bb4b2fdabde2725fa0676343a29255b9a79",
+    "detail": "Applied patch to 'kernel/bpf/percpu_freelist.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/percpu_freelist.h",
+    "base_oid": "c3960118e617881644f1c726796cc1071face893",
+    "incoming_oid": "3c76553cfe571f8e1ed427bc56154f0c7e000f4e",
+    "detail": "Applied patch to 'kernel/bpf/percpu_freelist.h' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/.gitignore",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "856a4c5ad0dd5a69e5092619a549f34c4060dfb5",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/Kconfig",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "dfa4b9a42fd6a9e9ab002aaaa17c8cd72fe495ec",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/Makefile",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "1951332dd15f5c420eccdcd8754620a04dac39d6",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/bpf_preload.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "2f9932276f2eb4a000e48acdf6f12d194e36a821",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/bpf_preload_kern.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "53736e52c1dfaa91e00cec2949a396d4354e080f",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/bpf_preload_umd_blob.S",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "f1f40223b5c39fd4194d24d3a31f5931c392c6e6",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/.gitignore",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "ffdb70230c8bc308efcc8b7d2084856e2225da91",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/Makefile",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "28fa8c1440f46bd1f1b1b92dc1eeba7a43bad732",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/README",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "7fd6d39a9ad2666fc163727e3081b9cb8b684a19",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/bpf_preload_common.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "8464d1a48c05286e622e29c67ef09da42b69ea9c",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/iterators.bpf.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "52aa7b38e8b8e1f4b01a09a8e551f351cd2ee41d",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/iterators.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "b7ff879391722aea568a60a92af65fd182c232b8",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/preload/iterators/iterators.skel.h",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "cf9a6a94b3a467d75f33662266d791407116bae7",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/prog_iter.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "53a73c841c13790777734472d2146c0191051813",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/queue_stack_maps.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "a047a2053d41a0084187ff5070932caa2902271a",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/reuseport_array.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "a55cd542f2ced4bd931bfbb4720473700d28b869",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/ringbuf.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "eac0026e2fa620b3fca4172b24ef110a890d2b39",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/sockmap.c",
+    "base_oid": "22991e19c01c8d02f25ae912e21a826030af41bc",
+    "incoming_oid": "0000000000000000000000000000000000000000",
+    "status": "blocked_deletion",
+    "detail": "Deletion requires dependency review; original retained."
+  },
+  {
+    "path": "kernel/bpf/stackmap.c",
+    "base_oid": "135be433e9a0fb9a3c18e96db336cf1817be1c1c",
+    "incoming_oid": "5be1f521317a681b32bb01581a2134d236b47f5f",
+    "detail": "Applied patch to 'kernel/bpf/stackmap.c' with conflicts.\nU kernel/bpf/stackmap.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/syscall.c",
+    "base_oid": "21073682061d262177a28ceca5a37422249b39f4",
+    "incoming_oid": "b50592f9bf651691626990d0d0f0bd767f1cf021",
+    "detail": "Applied patch to 'kernel/bpf/syscall.c' with conflicts.\nU kernel/bpf/syscall.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "kernel/bpf/sysfs_btf.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "11b3380887fa04235c06a678fe087da086b9936d",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/task_iter.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "f3d3a562a802a6b2b99dd7439a55b3ac382c43a7",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/tnum.c",
+    "base_oid": "1f4bf68c12dbbb88118d32c939616b43cebcf070",
+    "incoming_oid": "ceac5281bd314c9d76b4ce0d732597e94e87ff73",
+    "detail": "Applied patch to 'kernel/bpf/tnum.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/trampoline.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "be179d26a9ee15fc8edc44699cf29a0cf68db6d9",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/bpf/verifier.c",
+    "base_oid": "615a2e44d2a095d85ae39d582a4647927d8eb7f1",
+    "incoming_oid": "4c82383db29276bfe62b3a6eed1be087fec5d653",
+    "detail": "Applied patch to 'kernel/bpf/verifier.c' cleanly.\n",
+    "status": "merged"
+  },
+  {
+    "path": "kernel/trace/bpf_trace.c",
+    "base_oid": "f9dd8fd055a6ea192b3092c571e73cbf51d2ee91",
+    "incoming_oid": "01d0b9f006e5963b82960ab859ed01427f0daf63",
+    "detail": "Applied patch to 'kernel/trace/bpf_trace.c' with conflicts.\nU kernel/trace/bpf_trace.c\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "net/core/filter.c",
+    "base_oid": "a3646230fbeee262713296c865d35b2d91302b1c",
+    "incoming_oid": "244ee66d5c0eece8c6e50d856a76d8b88c8367db",
+    "detail": "error: patch failed: net/core/filter.c:1674\nerror: net/core/filter.c: patch does not apply\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "net/core/sock.c",
+    "base_oid": "d2cb2051d04534095bf934a47fd04175ce6ca6b6",
+    "incoming_oid": "9e6dad934683827141b81dbfe696aa9b3c193a63",
+    "detail": "error: patch failed: net/core/sock.c:656\nerror: net/core/sock.c: patch does not apply\n",
+    "status": "blocked_merge"
+  },
+  {
+    "path": "net/core/sock_map.c",
+    "base_oid": "0000000000000000000000000000000000000000",
+    "incoming_oid": "4a4d9eadcf70c76a0fd91ee86c9898fa4b5ff90f",
+    "detail": "",
+    "status": "merged"
+  },
+  {
+    "path": "tools/include/uapi/linux/bpf.h",
+    "base_oid": "30f2ce76b5170c8ea04f93a8f8f70f4633e4322b",
+    "incoming_oid": "8d61167d4722d35e1a43b2a42dfe6fc70d7470b3",
+    "status": "reviewed_header"
+  }
+]
